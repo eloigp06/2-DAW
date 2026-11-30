@@ -10,10 +10,6 @@ const SongCard = (props: SongCardProps) => {
         props.like();
     }
 
-    function ClickPlay() {
-        props.play();
-    }
-
     function ClickReset() {
         props.reset();
     }
@@ -29,7 +25,6 @@ const SongCard = (props: SongCardProps) => {
                 <p>Duration: {props.trackInfo.duration}</p>
 
                 <p>Total reproduccions: {props.trackInfo.reproduccions}</p>
-                <p><button onClick={() => ClickPlay()}>Play</button></p>
 
                 <div>
                     <img onClick={() => ClickLike()} src={props.trackInfo.likes.like ? pepoSi : pepoNO} />
