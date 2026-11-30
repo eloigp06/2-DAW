@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { getHistoryByIdController, getPostHistoryController } from "../controllers/historyController";
+import { getAllHistoryController, getHistoryByIdController, getPostHistoryController } from "../controllers/historyController";
 
 export const historyRouter: Router = Router();
 
-historyRouter.get("/", getHistoryByIdController);
+historyRouter.get("/", getAllHistoryController);
+historyRouter.get("/:id", getHistoryByIdController);
 historyRouter.post("/", getPostHistoryController);
