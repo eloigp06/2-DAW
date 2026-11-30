@@ -1,4 +1,6 @@
 export interface HistoryRecord {
-    title: string;
+    id: string;
+    user_id: string;
+    track_id: string;
     date: string;
 }
