@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ENV } from "../../Config/env";
-import type { AddHistory } from "../../ApiManagments/History/Intrefaces/HistoryCreate";
+import type { HistoryRecord } from "../../ApiManagments/History/Intrefaces/HistoryRecord";
 
 const HisyotyPage = () => {
-    const [history, setHistory] = useState<{ title: string; date: string }[]>([]);
-    const [error, setError] = useState<string | null>(null);
+    const [history, setHistory] = useState<HistoryRecord[]>([]);
 
     async function carregarHistorial() {
-        const resposta = await fetch(`${ENV.API_BASE_URL}/histoyes`);
-        const listHistory: AddHistory[] = await resposta.json() as AddHistory[];
-
+        const resposta = await fetch(`${ENV.API_BASE_URL}/histories`);
+        const listHistory: HistoryRecord[] = await resposta.json() as HistoryRecord[];
+        setHistory(listHistory);
     }
     useEffect(
         () => {
@@ -18,25 +17,23 @@ const HisyotyPage = () => {
         }, []
     );
 
-
     return (
         <>
             <h1>Historial</h1>
             <form >
-                <button>
+                <button type="button">
                     <Link to="/Play"> Menu </Link>
                 </button>
-                <button>
+                <button type="button">
                     <Link to="/PlayListsPage"> PlayList </Link>
                 </button>
 
-                {error && <p role="alert">{error}</p>}
                 <table>
                     <tbody>
-                        {history.map((entry, index) => (
-                            <tr key={`${entry.date}-${index}`}>
-                                <td>{entry.title}</td>
-                                <td>{entry.date}</td>
+                        {history.map((entry) => (
+                            <tr key={`${entry.date}`}>
+                                <td>{entry.track_id}</td>
+                                <td>{new Date(entry.date).toLocaleString("es-ES")}</td>
                             </tr>
                         ))}
                     </tbody>
