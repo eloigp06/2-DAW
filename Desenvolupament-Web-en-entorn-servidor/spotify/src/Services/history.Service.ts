@@ -12,7 +12,7 @@ import { getConnection } from "../config/database";
 export async function getAllHistory(): Promise<historyBD[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `Select * from History`;
+    const queryText: string = `Select * from History ORDER BY [date] DESC`;
 
     const result: IResult<historyBD> = await request.query(queryText);
     return result.recordset;
