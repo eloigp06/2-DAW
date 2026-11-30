@@ -20,7 +20,7 @@ const SongRow = (props: SongRowProps) => {
             <td>{props.artist}</td>
             <td>{props.duration}</td>
             <td><button>Play</button></td>
-            <td><button onClick={editar}>Edit</button></td>
+            {props.edit && <td><button onClick={editar}>Edit</button></td>}
         </tr>
     )
 }
