@@ -34,7 +34,7 @@ app.use("/users", userRouter);
 
 app.use("/countryes", countryRouter);
 
-app.use("/histoyes", historyRouter);
+app.use("/histories", historyRouter);
 
 app.use("/playLists", playListRouter);
 
