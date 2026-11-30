@@ -9,6 +9,14 @@ import { createSuccessService } from "../interfaces/error/CreateSuccess.Service"
 import sql, { ConnectionPool, IResult } from "mssql"
 import { getConnection } from "../config/database";
 
+export async function getAllHistory(): Promise<historyBD[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    const queryText: string = `Select * from History`;
+
+    const result: IResult<historyBD> = await request.query(queryText);
+    return result.recordset;
+}
 export function getHistoryById(idHistory: string): historyBD | undefined {
 
     return historyes.find((h: historyBD) => { return h.id === idHistory });
@@ -26,7 +34,7 @@ export function createHistory(history: historyBD): successService<historyBD> | e
         id: uuid,
         user: history.user.trim().replace(/\s+/g, " "),
         track: history.track.trim().replace(/\s+/g, " "),
-        data: history.data
+        date: history.date
     };
 
     return { success: true, code: 201, data: historyRecord };
@@ -43,7 +51,7 @@ export async function addTrackUserHistory(historyTrack: History): Promise<create
     const queryText: string = `INSERT INTO History(user_id,track_id) VALUES(@user_id, @track_id)`;
 
 
-    request.input("user_id", sql.UniqueIdentifier,historyTrack.user);
+    request.input("user_id", sql.UniqueIdentifier, historyTrack.user);
     request.input("track_id", sql.UniqueIdentifier, historyTrack.track);
 
     const result: IResult<number> = await request.query(queryText);

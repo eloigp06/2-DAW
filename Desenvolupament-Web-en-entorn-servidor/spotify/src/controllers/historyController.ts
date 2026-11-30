@@ -1,16 +1,22 @@
 import { errorService } from "../interfaces/error/errorSrvice";
 import { historyBD } from "../interfaces/history/historyBD";
-import { createHistory, getHistoryById } from "../Services/history.Service";
+import { createHistory, getAllHistory, getHistoryById } from "../Services/history.Service";
 import { Request, Response } from "express";
 import { successService } from "../interfaces/error/success.Service";
 import { historyes } from "../data/history/history";
 
+export async function getAllHistoryController(_req: Request, res: Response): Promise<Response> {
+
+    const historyes: historyBD[] = await getAllHistory();
+
+    return res.status(200).json(historyes);
+}
 export function getHistoryByIdController(req: Request, res: Response): Response {
-    const findsHistoy: historyBD | undefined = getHistoryById(req.params.id as string);
-    if (!findsHistoy) {
+    const findsHistory: historyBD | undefined = getHistoryById(req.params.id as string);
+    if (!findsHistory) {
         return res.status(404).json({ message: "History not found" })
     }
-    return res.status(200).json(findsHistoy);
+    return res.status(200).json(findsHistory);
 }
 
 export function getPostHistoryController(req: Request, res: Response): Response {
