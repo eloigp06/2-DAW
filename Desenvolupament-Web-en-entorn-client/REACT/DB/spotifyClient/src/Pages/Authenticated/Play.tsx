@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import type { AddHistory } from "../../ApiManagments/History/Intrefaces/HistoryCreate";
 import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
+import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayList";
+import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
 import PlayCard from "../../Components/Playing/PlayCard";
 import SongCard from "../../Components/Songs/SongCard";
 import type { Like } from "../../Components/Songs/Types/Like";
@@ -12,6 +14,7 @@ import ListSongs from "../../Components/Songs/ListSongs";
 const Play = () => {
 
     const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [playlists, setPlaylists] = useState<GetPlayList[]>([]);
     const [volume, setVolume] = useState<number>(10);
     const [escolta] = useState(false);
     const [playingTitle, setIsPlaying] = useState<string | null>(null);
@@ -46,10 +49,18 @@ const Play = () => {
         }
     }
 
+    async function carregarPlaylists() {
 
+        const resposta = await fetch(`${ENV.API_BASE_URL}/playLists`);
+
+        const listPlaylists: GetPlayList[] = await resposta.json() as GetPlayList[];
+        setPlaylists(listPlaylists);
+
+    }
     useEffect(
         () => {
             carregarDadesTrack();
+            carregarPlaylists();
         }, []
     );
 
@@ -91,6 +102,10 @@ const Play = () => {
         void incrementReproduction(selectedTrack.id).catch((error: unknown) => {
             console.error("No se pudo guardar el historial:", error);
         });
+    }
+
+    async function addTrackToPlaylist(trackId: string, playlistId: string) {
+        await PostPlayListsTracks({ playList: playlistId, track: trackId });
     }
 
     function handleClickRandom() {
@@ -155,7 +170,12 @@ const Play = () => {
                                     <title>ListSong</title>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} play={playTrack} />
+                                    <ListSongs
+                                        tracks={tracks}
+                                        play={playTrack}
+                                        playlists={playlists}
+                                        addToPlaylist={addTrackToPlaylist}
+                                    />
                                 </tbody>
                             </table>
                             : <p>No tracks avalible</p>
