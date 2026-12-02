@@ -5,6 +5,7 @@ import { errorService } from "../interfaces/error/errorSrvice";
 import { createPlayListTrack, deletePlayListTrack, getAllPlayListTracks, getPlayListTrackById, getTracksByPlayListId } from "../Services/PlayListTracks.Service";
 import { successService } from "../interfaces/error/success.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
+import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 
 export async function getAllPlayListTracksController(_req: Request, res: Response): Promise<Response> {
   const playListTracks: PlayListTracksBD[] = await getAllPlayListTracks();
@@ -24,15 +25,14 @@ export function getTracksByPlayListController(req: Request, res: Response): Resp
   return res.status(200).json(relations);
 }
 
-export function getPostPlayListTrackController(req: Request, res: Response): Response {
-  const result: successService<PlayListTracksBD> | errorService = createPlayListTrack(req.body);
+export async function getPostPlayListTrackController(req: Request, res: Response): Promise<Response> {
+  const result: createSuccessService | errorService = await createPlayListTrack(req.body);
 
   if (!result.success) {
     const errorResult = result as errorService;
     return res.status(result.code).json({ message: errorResult.message });
   }
 
-  playListTracks.push((result as successService<PlayListTracksBD>).data);
   return res.status(result.code).json(result);
 }
 
