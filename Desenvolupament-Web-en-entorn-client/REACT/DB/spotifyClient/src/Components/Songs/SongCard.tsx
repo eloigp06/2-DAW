@@ -10,10 +10,6 @@ const SongCard = (props: SongCardProps) => {
         props.like();
     }
 
-    function ClickReset() {
-        props.reset();
-    }
-
     return (
         <>
             <div className="song-card">
@@ -31,8 +27,6 @@ const SongCard = (props: SongCardProps) => {
                     <p>{props.trackInfo.likes.totalLikes}</p>
                 </div>
 
-
-                <p><button onClick={() => ClickReset()}>Reset</button></p>
             </div>
 
         </>

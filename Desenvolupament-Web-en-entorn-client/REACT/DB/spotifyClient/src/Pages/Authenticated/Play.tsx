@@ -55,17 +55,10 @@ const Play = () => {
 
 
 
-    async function incrementReproduction() {
-        const tr = (prev: TrackView): TrackView => {
-            return {
-                ...prev,
-                reproduccions: prev.reproduccions + 1,
-            }
-        }
-        setTrack(tr);
+    async function incrementReproduction(trackId: string) {
         const newHistory: AddHistory = {
             user: "9ABFE5E0-3D0E-496E-BA03-626AB321C805",
-            track: tracks[1].id
+            track: trackId
         }
         const response: Response = await fetch(
             `${ENV.API_BASE_URL}/tracks/user/history`,
@@ -82,6 +75,22 @@ const Play = () => {
         const result = await response.json();
         console.log(result);
 
+    }
+
+    function playTrack(selectedTrack: GetTrack) {
+        setTrack((previousTrack) => ({
+            ...selectedTrack,
+            reproduccions: previousTrack.id === selectedTrack.id
+                ? previousTrack.reproduccions + 1
+                : 1,
+            likes: previousTrack.id === selectedTrack.id
+                ? previousTrack.likes
+                : { like: false, totalLikes: 0 },
+        }));
+        setIsPlaying(selectedTrack.title);
+        void incrementReproduction(selectedTrack.id).catch((error: unknown) => {
+            console.error("No se pudo guardar el historial:", error);
+        });
     }
 
     function handleClickRandom() {
@@ -135,14 +144,6 @@ const Play = () => {
         setTrack(tr)
     }
 
-    function playNoPlay() {
-        if (!track.id) {
-            return;
-        }
-        incrementReproduction();
-        setIsPlaying(track.title);
-    }
-
     function VolumenDown() {
         if (volume > 0) {
             setVolume(volume - 1);
@@ -168,7 +169,7 @@ const Play = () => {
                                     <title>ListSong</title>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} />
+                                    <ListSongs tracks={tracks} play={playTrack} />
                                 </tbody>
                             </table>
                             : <p>No tracks avalible</p>
@@ -194,9 +195,7 @@ const Play = () => {
 
                     <SongCard
                         trackInfo={track}
-                        play={playNoPlay}
                         like={() => gestionarLikes()}
-                        reset={() => resetLikesAndReproduccions()}
                     />
                     <hr />
                     <PlayCard
