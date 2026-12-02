@@ -2,7 +2,6 @@ import { Album } from "../interfaces/Album/album";
 import { AlbumBD } from "../interfaces/Album/albumBD";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 import { isValidAlbum } from "../validators/album.validator";
@@ -54,13 +53,13 @@ export async function createAlbum(album: Album): Promise<createSuccessService | 
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
-export async function updateAlbum(album: Album, idAlbum: string): Promise<updateService<number> | errorService> {
+export async function updateAlbum(album: Album, idAlbum: string): Promise<successService<number> | errorService> {
     if (!isValidAlbum(album)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `UPDATE Album SET artist_id = @artist, date = @date, title = @title 
+    const queryText: string = `UPDATE Album SET artist_id = @artist, [date] = @date, title = @title
         WHERE album.id = @id`
 
     request.input("id", sql.UniqueIdentifier, idAlbum);

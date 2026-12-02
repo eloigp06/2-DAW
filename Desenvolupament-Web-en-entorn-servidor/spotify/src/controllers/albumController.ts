@@ -1,11 +1,8 @@
 import { Request, Response } from "express";
-import { albums } from "../data/album/albums";
-import { Album } from "../interfaces/Album/album";
 import { AlbumBD } from "../interfaces/Album/albumBD";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 import { createAlbum, deleteAlbum, getAllAlbums, getAlbumById, updateAlbum } from "../Services/album.Service";
 
@@ -35,7 +32,7 @@ export async function getPostAlbumController(req: Request, res: Response): Promi
 }
 
 export async function getPutAlbumController(req: Request, res: Response): Promise<Response> {
-  const result: updateService<AlbumBD> | errorService =  await updateAlbum( req.body, req.params.id as string);
+  const result: successService<number> | errorService =  await updateAlbum( req.body, req.params.id as string);
 
   if (!result.success) {
     const errorResult = result as errorService;
