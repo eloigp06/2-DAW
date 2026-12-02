@@ -1,8 +1,8 @@
-import type { GetPlayListsTracks } from "./interface/PlayListsTracks";
+import { ENV } from "../../Config/env";
 
-export async function PostPlayListsTracks(newPlayListTrack: GetPlayListsTracks) {
+export async function PostPlayListsTracks(newPlayListTrack: { playList: string; track: string }): Promise<void> {
     const response: Response = await fetch(
-        'http://localhost:3000/playListTracks/',{
+        `${ENV.API_BASE_URL}/playListTracks/`,{
             method: "POST",
             headers: {
                 "Content-type": "application/json"
