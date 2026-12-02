@@ -4,7 +4,6 @@ import { errorService } from "../interfaces/error/errorSrvice";
 import { createCountrye, getAllCountryes, updateCountry } from "../Services/country.Service";
 import { successService } from "../interfaces/error/success.Service";
 import { updateService } from "../interfaces/error/update.Service";
-import { SelectSuccessService } from "../interfaces/error/Selectsuccess.Service";
 import { Response, Request } from "express";
 
 export function getAllCountryesController(_req: Request, res: Response): Response {

@@ -2,7 +2,6 @@ import { ArtistBD } from "../interfaces/artist/artistBD";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { createArtist, deleteArtist, getAllArtist, getArtistById, updateArtist } from "../Services/artist.Service";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { Response, Request } from "express";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
@@ -34,7 +33,7 @@ export async function getPostArtistController(req: Request, res: Response): Prom
 }
 
 export async function getPutArtistController(req: Request, res: Response): Promise<Response> {
-    const result: updateService<number> | errorService = await updateArtist(req.body, req.params.id as string);
+    const result: successService<number> | errorService = await updateArtist(req.body, req.params.id as string);
 
     if (!result.success) {
         const errorResult = result as errorService;

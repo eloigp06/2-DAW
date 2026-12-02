@@ -1,6 +1,5 @@
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { ArtistBD } from "../interfaces/artist/artistBD";
 import { Artist } from "../interfaces/artist/artist";
@@ -52,7 +51,7 @@ export async function createArtist(artist: Artist): Promise<createSuccessService
 
 }
 
-export async function updateArtist(artist: Artist, idArtist: string): Promise<updateService<ArtistBD> | errorService> {
+export async function updateArtist(artist: Artist, idArtist: string): Promise<successService<number> | errorService> {
 
 
     if (!isValidArtist(artist)) {
@@ -61,7 +60,7 @@ export async function updateArtist(artist: Artist, idArtist: string): Promise<up
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `UPDATE Artis 
+    const queryText: string = `UPDATE Artist
         SET name = @realName, pseudonym = @artist, country_id = @country
         WHERE id = @id`;
 
@@ -71,6 +70,10 @@ export async function updateArtist(artist: Artist, idArtist: string): Promise<up
     request.input("country", sql.UniqueIdentifier, artist.country);
 
     const result: IResult<ArtistBD> = await request.query(queryText);
+
+    if (result.rowsAffected[0] === 0) {
+        return { success: false, code: 404, message: "Artist not found" };
+    }
 
     return { success: true, code: 200, data: result.rowsAffected[0] };
 }
