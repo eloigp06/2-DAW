@@ -1,5 +1,6 @@
 import type { Track } from "../../Model/Track";
 import type { SongRowProps } from "./Types/SongRowProps";
+import AddToPlaylist from "./AddToPlaylist";
 
 const SongRow = (props: SongRowProps) => {
 
@@ -20,6 +21,14 @@ const SongRow = (props: SongRowProps) => {
             <td>{props.artist}</td>
             <td>{props.duration}</td>
             {props.play && <td><button type="button" onClick={props.play}>Play</button></td>}
+            {props.addToPlaylist && (
+                <AddToPlaylist
+                    trackId={props.id}
+                    trackTitle={props.title}
+                    playlists={props.playlists ?? []}
+                    addToPlaylist={props.addToPlaylist}
+                />
+            )}
             {props.edit && <td><button onClick={editar}>Edit</button></td>}
         </tr>
     )
