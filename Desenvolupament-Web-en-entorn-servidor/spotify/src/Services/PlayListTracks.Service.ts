@@ -8,6 +8,7 @@ import { ConnectionPool, IResult } from "mssql";
 import sql from "mssql";
 import { getConnection } from "../config/database";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
+import { playListTracks } from "../data/playListTracks/playListTracks";
 
 export async function getAllPlayListTracks(): Promise<PlayListTracksBD[]> {
     const pool: ConnectionPool = await getConnection();
@@ -27,25 +28,27 @@ export async function getPlayListTrackById(id: string): Promise<successService<P
     if (result.recordset.length === 0) {
         return { success: false, code: 404, message: "PlayList not found" };
     }
-    return { success: true, code: 200, data: result.recordset[0] };}
+    return { success: true, code: 200, data: result.recordset[0] };
+}
 
 export function getTracksByPlayListId(playListId: string): PlayListTracksBD[] {
     return playListTracks.filter((plt: PlayListTracksBD) => plt.playList === playListId);
 }
 
-export function createPlayListTrack(playListTrack: PlayListTracks): successService<PlayListTracksBD> | errorService {
+export async function createPlayListTrack(playListTrack: PlayListTracks): Promise<createSuccessService | errorService> {
     if (!isValidPlayListTrack(playListTrack)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
-    const idPlayListTrack: string = randomUUID();
-    const playListTrackRecord: PlayListTracksBD = {
-        id: idPlayListTrack,
-        playList: playListTrack.playList.trim().replace(/\s+/g, " "),
-        track: playListTrack.track.trim().replace(/\s+/g, " ")
-    };
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    const queryText: string = `INSERT INTO PlaylistTracks (playlist_id, track_id) VALUES (@playlist_id, @track_id)`
 
-    return { success: true, code: 201, data: playListTrackRecord };
+    request.input("playlist_id", sql.UniqueIdentifier, playListTrack.playList);
+    request.input("track_id", sql.UniqueIdentifier, playListTrack.track);
+    const result: IResult<number> = await request.query(queryText);
+
+    return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
 export function deletePlayListTrack(id: string): deleteService | errorService {
