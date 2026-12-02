@@ -1,6 +1,5 @@
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { PlayListBD } from "../interfaces/PlayList/playListBD";
 import { PlayList } from "../interfaces/PlayList/playList";
@@ -48,7 +47,7 @@ export async function createPlayList(playList: PlayList): Promise<createSuccessS
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
-export async function updatePlayList(playList: PlayList, idPlayList: string): Promise<updateService<PlayListBD> | errorService> {
+export async function updatePlayList(playList: PlayList, idPlayList: string): Promise<successService<number> | errorService> {
 
     if (!isValidPlayList(playList)) {
         return { success: false, code: 400, message: "Invalid data" };
@@ -64,10 +63,10 @@ export async function updatePlayList(playList: PlayList, idPlayList: string): Pr
 
     request.input("id", sql.UniqueIdentifier, idPlayList);
     request.input("title", sql.NVarChar(200), playList.title.trim().replace(/\s+/g, " "));
-    request.input("user", sql.UniqueIdentifier, playList.user);
+    request.input("user_id", sql.UniqueIdentifier, playList.user);
     const result: IResult<number> = await request.query(queryText);
     if (result.rowsAffected[0] === 0) {
-        return { success: false, code: 404, message: "Track not found" }
+        return { success: false, code: 404, message: "PlayList not found" }
     }
 
     return { success: true, code: 200, data: result.rowsAffected[0] };

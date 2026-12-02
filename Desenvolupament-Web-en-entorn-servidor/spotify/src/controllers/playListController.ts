@@ -1,7 +1,6 @@
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
 import { Response, Request } from "express";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { createPlayList, deletePlayList, getAllPlayList, getPlayListById, updatePlayList } from "../Services/playList.Service";
 import { PlayListBD } from "../interfaces/PlayList/playListBD";
@@ -34,7 +33,7 @@ export async function getPostPLayListController(req: Request, res: Response): Pr
 
 
 export async function getPutPlayListController(req: Request, res: Response): Promise<Response> {
-    const result: updateService<number> | errorService =  await updatePlayList(req.body, req.params.id as string);
+    const result: successService<number> | errorService =  await updatePlayList(req.body, req.params.id as string);
 
     if (!result.success) {
         const errorResult = result as errorService;
