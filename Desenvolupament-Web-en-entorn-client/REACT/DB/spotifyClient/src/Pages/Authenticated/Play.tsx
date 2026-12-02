@@ -130,20 +130,6 @@ const Play = () => {
         setTrack(tr);
     }
 
-    function resetLikesAndReproduccions() {
-        const tr = (prev: TrackView): TrackView => {
-            return {
-                ...prev,
-                reproduccions: 0,
-                likes: {
-                    like: false,
-                    totalLikes: 0,
-                }
-            }
-        };
-        setTrack(tr)
-    }
-
     function VolumenDown() {
         if (volume > 0) {
             setVolume(volume - 1);
