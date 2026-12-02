@@ -5,7 +5,6 @@ import { isValidTrack } from "../validators/track.validator";
 import { tracks } from "../data/track/track";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 import { getConnection } from "../config/database";
@@ -63,7 +62,7 @@ export async function createTrack(track: Track): Promise<createSuccessService | 
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
-export async function updateTrack(track: Track, idTrack: string): Promise<updateService<TrackBD> | errorService> {
+export async function updateTrack(track: Track, idTrack: string): Promise<successService<number> | errorService> {
     if (!isValidTrack(track)) {
         return { success: false, code: 400, message: "Invalid data" };
     }

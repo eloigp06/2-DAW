@@ -3,7 +3,6 @@ import { TrackBD } from "../interfaces/track/trackBD";
 import { createTrack, deleteTrack, getAllTracks, getTrackById, updateTrack } from "../Services/track.Service";
 import { Response, Request } from "express";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 import { addTrackUserHistory } from "../Services/history.Service";
@@ -32,7 +31,7 @@ export async function getPostTrackController(req: Request, res: Response): Promi
 }
 
 export async function getPutTrackController(req: Request, res: Response): Promise<Response> {
-    const result: updateService<number> | errorService = await updateTrack(req.body, req.params.id as string);
+    const result: successService<number> | errorService = await updateTrack(req.body, req.params.id as string);
 
     if (!result.success) {
         const errorResult = result as errorService;
