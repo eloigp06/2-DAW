@@ -28,3 +28,34 @@ curl --request GET \
 Resultat esperat:
 - Codi HTTP: 500 Internal Server error.
 - Mostra un error indicant que la ID es invalida o no existeix "RequestError: Validation failed for parameter 'id'. Invalid GUID.".
+
+
+createTrack:
+
+curl --request POST \
+  --url http://localhost:3000/tracks \
+  --header 'Content-Type: application/json' \
+  --data '{
+	"title": "lluis",
+	"artist": "73C0C7FC-CB1B-4C12-A272-983347244401",
+	"duration": 69
+}'
+
+Resultat esperat:
+- Codi HTTP: 201 created.
+- Mostra el misatge de created i s'afegeix a la base de dades".
+
+createTrack invalid:
+
+curl --request POST \
+  --url http://localhost:3000/tracks \
+  --header 'Content-Type: application/json' \
+  --data '{
+	"title": "lluis",
+	"artist": "",
+	"duration": 69
+}'
+
+Resultat esperat:
+- Codi HTTP: 400 Bad request.
+- Mostra el misatge de Invalid data i no s'afegeix a la base de dades".
