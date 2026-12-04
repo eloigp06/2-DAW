@@ -72,7 +72,7 @@ export async function updateTrack(track: Track, idTrack: string): Promise<succes
     const title: string = track.title.replace(/\s+/g, " ")
     const queryText: string = `UPDATE TRACK SET
     title=@title,artist_id=@artist_id,duration=@duration 
-    where track.id=@id`;
+    where id=@id`;
 
     request.input("title", sql.NVarChar, title);
     request.input("artist_id", sql.UniqueIdentifier, track.artist);
