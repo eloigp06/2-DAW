@@ -60,3 +60,17 @@ Resultat esperat:
 - Codi HTTP: 400 Bad request.
 - Mostra el misatge de Invalid data i no s'afegeix a la base de dades".
 
+UpdateTrack:
+
+curl --request PUT \
+  --url http://localhost:3000/tracks/B15686EF-0F63-4859-B9FB-183E6D83D0C3 \
+  --header 'Content-Type: application/json' \
+  --data '{
+	"title": "LOLO",
+	"artist": "BF16ED73-ABF4-4ACF-BB01-C710B878A4A0",
+	"duration": 80
+}'
+
+Resultat esperat:
+- Codi HTTP: 20 OK.
+- Mostra el misatge OK i s'aplica la modficacio a la base de dades".
