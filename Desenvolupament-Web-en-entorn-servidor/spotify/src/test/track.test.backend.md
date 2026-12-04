@@ -75,17 +75,11 @@ Resultat esperat:
 - Codi HTTP: 200 OK.
 - Mostra el misatge OK i s'aplica la modficacio a la base de dades".
 
-UpdateTrack:
+UpdateTrack invalid:
 
-curl --request PUT \
-  --url http://localhost:3000/tracks/B15686EF-0F63-4859-B9FB-183E6D83D0C3 \
-  --header 'Content-Type: application/json' \
-  --data '{
-	"title": "LOLO",
-	"artist_id": "BF16ED73-ABF4-4ACF-BB01-C710B878A4A0",
-	"duration": 80
-}'
+curl --request DELETE \
+  --url http://localhost:3000/tracks/D242CD5F-0D27-4F05-A99D-2795213C7BAD
 
 Resultat esperat:
-- Codi HTTP: 400 OK.
-- Mostra el misatge d'INVALID DATA i no s'aplica la modficacio a la base de dades".
+- Codi HTTP: 204 No content.
+- Mostra el misatge d'ok i elimina el track, playList i playListTrack.
