@@ -59,3 +59,4 @@ curl --request POST \
 Resultat esperat:
 - Codi HTTP: 400 Bad request.
 - Mostra el misatge de Invalid data i no s'afegeix a la base de dades".
+
