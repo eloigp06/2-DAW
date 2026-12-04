@@ -105,5 +105,5 @@ curl --request DELETE \
   --url http://localhost:3000/tracks/D242CD5F-0D27-4F05-A99D-2795213C7BAD
 
 Resultat esperat:
-- Codi HTTP: 400 Bad request.
-- Mostra el misatge de Invalid data i no s'afegeix a la base de dades".
+- Codi HTTP: 404 Not found.
+- Mostra el misatge d'error".
