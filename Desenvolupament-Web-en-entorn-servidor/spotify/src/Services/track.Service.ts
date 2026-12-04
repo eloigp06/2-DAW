@@ -97,7 +97,7 @@ export async function deleteTrack(idTrack: string): Promise<deleteService | erro
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
 
-    const queryText: string = `DElete from Track Where Track.id = @id`;
+    const queryText: string = `DElete from Track Where id=@id`;
     request.input("id", sql.UniqueIdentifier, idTrack);
     const result: IResult<TrackBD> = await request.query(queryText);
 
