@@ -98,3 +98,12 @@ curl --request DELETE \
 Resultat esperat:
 - Codi HTTP: 204 No content.
 - Mostra el misatge d'ok i elimina el track, playList i playListTrack.
+
+deleteTrack invalid:
+
+curl --request DELETE \
+  --url http://localhost:3000/tracks/D242CD5F-0D27-4F05-A99D-2795213C7BAD
+
+Resultat esperat:
+- Codi HTTP: 400 Bad request.
+- Mostra el misatge de Invalid data i no s'afegeix a la base de dades".
