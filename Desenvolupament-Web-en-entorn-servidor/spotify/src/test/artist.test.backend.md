@@ -86,3 +86,17 @@ Resultat esperat:
 - Codi HTTP: 200 ok.
 - Mostra el misatge succes true
 
+Update invalid:
+
+curl --request PUT \
+  --url http://localhost:3000/artists/DE5E21C2-0AF9-4052-A762-A6FDB59F778 \
+  --header 'Content-Type: application/json' \
+  --data '{
+	  "artist": " Manolillo",
+    "realName": "Pepe",
+    "country": "D25292FB-C970-49A8-AC4A-1D3C056E6F09"
+}'
+
+Resultat esperat:
+- Codi HTTP: 500 internal Server error.
+- Mostra el misatge d'error de la ID.
