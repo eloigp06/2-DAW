@@ -20,7 +20,6 @@ export async function getAllCountryes(): Promise<countryBD[]> {
     return result.recordset;
 }
 
-
 export function createCountrye(country: Country): successService<countryBD> | errorService {
 
 
