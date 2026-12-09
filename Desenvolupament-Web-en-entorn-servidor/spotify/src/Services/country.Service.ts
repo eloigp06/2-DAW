@@ -6,6 +6,7 @@ import { successService } from "../interfaces/error/success.Service";
 import { ConnectionPool, IResult } from "mssql";
 import { getConnection } from "../config/database";
 import sql from "mssql"
+import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 
 export async function getAllCountryes(): Promise<countryBD[]> {
     const pool: ConnectionPool = await getConnection();
@@ -16,20 +17,20 @@ export async function getAllCountryes(): Promise<countryBD[]> {
     return result.recordset;
 }
 
-export function createCountrye(country: Country): successService<countryBD> | errorService {
-
-
+export async function createCountrye(country: Country): Promise<createSuccessService | errorService> {
     if (!isValidCountry(country)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
-    const idCountry: string = randomUUID()
-    const CountryRecord: countryBD = {
-        id: idCountry,
-        name: country.name.replace(/\s+/g, " ")
-    };
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("name", sql.NVarChar, country.name.trim().replace(/\s+/g, " "));
+    const queryText = `INSERT INTO Country(name)
+            VALUES(@name)`;
 
-    return { success: true, code: 201, data: CountryRecord };
+
+    const result: IResult<countryBD> = await request.query(queryText);
+    return { success: true, code: 201, data: result.rowsAffected[0] };
 
 
 }

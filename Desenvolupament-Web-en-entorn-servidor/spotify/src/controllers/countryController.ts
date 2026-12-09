@@ -4,6 +4,7 @@ import { createCountrye, getAllCountryes, updateCountry } from "../Services/coun
 import { successService } from "../interfaces/error/success.Service";
 import { updateService } from "../interfaces/error/update.Service";
 import { Response, Request } from "express";
+import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 
 export async function getAllCountryesController(_req: Request, res: Response): Promise<Response> {
     const countries: countryBD[] = await getAllCountryes();
@@ -11,14 +12,13 @@ export async function getAllCountryesController(_req: Request, res: Response): P
 }
 
 
-export function getPostUserController(req: Request, res: Response): Response {
-    const result: successService<countryBD> | errorService = createCountrye(req.body);
+export async function getPostUserController(req: Request, res: Response): Promise<Response> {
+    const result: createSuccessService | errorService = await createCountrye(req.body);
 
     if (!result.success) {
         const errorResult = result as errorService;
         return res.status(result.code).json({ message: errorResult.message })
     }
-
 
     return res.status(result.code).json(result);
 }
