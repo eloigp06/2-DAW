@@ -14,7 +14,6 @@ const AddToPlaylist = (props: AddToPlaylistProps) => {
     return (
         <td>
             <select
-                aria-label={`Playlist per ${props.trackTitle}`}
                 value={selectedPlaylistId}
                 onChange={(event) => setSelectedPlaylistId(event.target.value)}
             >
