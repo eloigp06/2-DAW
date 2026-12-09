@@ -6,11 +6,20 @@ import { isValidCountry } from "../validators/country.validator";
 import { countryes } from "../data/country/country";
 import { successService } from "../interfaces/error/success.Service";
 import { updateService } from "../interfaces/error/update.Service";
-import { SelectSuccessService } from "../interfaces/error/Selectsuccess.Service";
+import { ConnectionPool, IResult } from "mssql";
+import { getConnection } from "../config/database";
+import sql from "mssql"
 
-export function getAllCountryes(): countryBD[] {
-    return countryes;
+export async function getAllCountryes(): Promise<countryBD[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+
+    const queryText: string = `SELECT * FROM History`;
+
+    const result: IResult<countryBD> = await request.query(queryText);
+    return result.recordset;
 }
+
 
 export function createCountrye(country: Country): successService<countryBD> | errorService {
 
