@@ -100,3 +100,13 @@ curl --request PUT \
 Resultat esperat:
 - Codi HTTP: 500 internal Server error.
 - Mostra el misatge d'error de la ID.
+
+Update invalid:
+
+curl --request DELETE \
+  --url http://localhost:3000/artists/DE5E21C2-0AF9-4052-A762-A6FDB59F7780
+
+Resultat esperat:
+- Codi HTTP: 200 OK.
+- Mostra el misatge succes truce code 200.
+
