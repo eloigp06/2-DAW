@@ -27,3 +27,12 @@ Resultat esperat:
 - Codi HTTP: 200 OK.
 - No mostra els Artistas.
 
+GetID invalid:
+
+curl --request GET \
+  --url http://localhost:3000/artists/73C0C7FC-CB1B-4C12-A272-34244401
+
+Resultat esperat:
+- Codi HTTP: 500 internal Server error.
+- Mostra el misatge d'error de la ID.
+
