@@ -1,7 +1,6 @@
 
 import { Artist } from "../interfaces/artist/artist";
 import { MAXARTIST, MAXREALNAME } from "../interfaces/artist/artist.constant";
-import { countryes } from "../data/country/country";
 import { countryBD } from "../interfaces/country/countryBD";
 
 
@@ -27,13 +26,6 @@ export function isValidArtist(artist: Artist): boolean | string | undefined {
         return false;
     }
 
-    const countryOK = countryes.find(
-        (c: countryBD) => c.id === artist.country
-    );
-    if (!countryOK) {
-        console.log("BODY NO VALID");
-        return false;
-    }
     console.log("OK")
     return true;
 }
