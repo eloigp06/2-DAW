@@ -70,3 +70,19 @@ curl --request POST \
 Resultat esperat:
 - Codi HTTP: 400 bad request.
 - Mostra el misatge invalid data.
+
+Update:
+
+curl --request PUT \
+  --url http://localhost:3000/artists/DE5E21C2-0AF9-4052-A762-A6FDB59F7780 \
+  --header 'Content-Type: application/json' \
+  --data '{
+	  "artist": " Manolillo",
+    "realName": "Pepe",
+    "country": "D25292FB-C970-49A8-AC4A-1D3C056E6F09"
+}'
+
+Resultat esperat:
+- Codi HTTP: 200 ok.
+- Mostra el misatge succes true
+
