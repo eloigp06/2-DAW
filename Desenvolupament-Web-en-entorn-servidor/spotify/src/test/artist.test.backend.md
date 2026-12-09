@@ -36,3 +36,19 @@ Resultat esperat:
 - Codi HTTP: 500 internal Server error.
 - Mostra el misatge d'error de la ID.
 
+Create:
+
+curl --request POST \
+  --url http://localhost:3000/artists \
+  --header 'Content-Type: application/json' \
+  --data '{
+	  "artist": " Pepe",
+    "realName": "Pepe",
+    "country": "D25292FB-C970-49A8-AC4A-1D3C056E6F09"
+}
+
+'
+
+Resultat esperat:
+- Codi HTTP: 200 OK.
+- Mostra el misatge succes true.
