@@ -1,11 +1,8 @@
-import { randomUUID } from "crypto";
 import { Country } from "../interfaces/country/country";
 import { countryBD } from "../interfaces/country/countryBD";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { isValidCountry } from "../validators/country.validator";
-import { countryes } from "../data/country/country";
 import { successService } from "../interfaces/error/success.Service";
-import { updateService } from "../interfaces/error/update.Service";
 import { ConnectionPool, IResult } from "mssql";
 import { getConnection } from "../config/database";
 import sql from "mssql"
@@ -13,8 +10,7 @@ import sql from "mssql"
 export async function getAllCountryes(): Promise<countryBD[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-
-    const queryText: string = `SELECT * FROM History`;
+    const queryText: string = `SELECT * FROM Country`;
 
     const result: IResult<countryBD> = await request.query(queryText);
     return result.recordset;

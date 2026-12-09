@@ -42,8 +42,8 @@ export async function createArtist(artist: Artist): Promise<createSuccessService
     const queryText = `INSERT INTO Artist(name, pseudonym, country_id)
         VALUES(@realName, @artist, @country)`;
 
-    request.input("artist", sql.NVarChar, artist.artist.trim().replace(/\+/g, " "));
-    request.input("realName", sql.NVarChar, artist.realName.trim().replace(/\+/g, " "));
+    request.input("artist", sql.NVarChar, artist.artist.trim().replace(/\s+/g, " "));
+    request.input("realName", sql.NVarChar, artist.realName.trim().replace(/\s+/g, " "));
     request.input("country", sql.UniqueIdentifier, artist.country);
 
     const result: IResult<ArtistBD> = await request.query(queryText);
@@ -65,8 +65,8 @@ export async function updateArtist(artist: Artist, idArtist: string): Promise<su
         WHERE id = @id`;
 
     request.input("id", sql.UniqueIdentifier, idArtist);
-    request.input("artist", sql.NVarChar, artist.artist.trim().replace(/\+/g, " "));
-    request.input("realName", sql.NVarChar, artist.realName.trim().replace(/\+/g, " "));
+    request.input("artist", sql.NVarChar, artist.artist.trim().replace(/\s+/g, " "));
+    request.input("realName", sql.NVarChar, artist.realName.trim().replace(/\s+/g, " "));
     request.input("country", sql.UniqueIdentifier, artist.country);
 
     const result: IResult<ArtistBD> = await request.query(queryText);
