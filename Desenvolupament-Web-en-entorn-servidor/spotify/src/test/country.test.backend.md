@@ -18,3 +18,16 @@ curl --request GET \
 Resultat esperat:
 - Codi HTTP: 404 artist not found.
 - No mostra els paisos.
+
+Create:
+
+curl --request POST \
+  --url http://localhost:3000/countryes \
+  --header 'Content-Type: application/json' \
+  --data '{
+	"name": "Itali"
+}'
+
+Resultat esperat:
+- Codi HTTP: 201 OK.
+- Mostra el misatge de creat.
