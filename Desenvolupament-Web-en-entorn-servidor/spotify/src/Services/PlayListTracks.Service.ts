@@ -9,6 +9,8 @@ import sql from "mssql";
 import { getConnection } from "../config/database";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
 import { playListTracks } from "../data/playListTracks/playListTracks";
+import { getPlayListById } from "./playList.Service";
+import { getTrackById } from "./track.Service";
 
 export async function getAllPlayListTracks(): Promise<PlayListTracksBD[]> {
     const pool: ConnectionPool = await getConnection();
@@ -39,6 +41,9 @@ export async function createPlayListTrack(playListTrack: PlayListTracks): Promis
     if (!isValidPlayListTrack(playListTrack)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
+
+    const playList = await getPlayListById(playListTrack.playList);
+    const track = await getTrackById(playListTrack.track);
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
