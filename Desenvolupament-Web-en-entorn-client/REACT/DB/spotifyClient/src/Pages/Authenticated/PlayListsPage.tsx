@@ -5,6 +5,7 @@ import { ENV } from "../../Config/env";
 import PlayListCard from "../../Components/PlayListReproductor/PlayListCard";
 import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayList";
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
+import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 
 const PlayListPage = () => {
@@ -42,6 +43,13 @@ const PlayListPage = () => {
         setPlaylistTracks(listPlaylistTracks);
     }
 
+    async function addTrackToPlaylist(trackId: string, playlistId: string) {
+        await PostPlayListsTracks({ playList: playlistId, track: trackId });
+        const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playListTracks`);
+        const listPlaylistTracks: GetPlayListsTracks[] = await resposta.json() as GetPlayListsTracks[];
+        setPlaylistTracks(listPlaylistTracks);
+    }
+
     useEffect(
         () => {
             carregarDadesTrack();
@@ -67,6 +75,7 @@ const PlayListPage = () => {
                         playList={playlists}
                         playListTracks={playlistTracks}
                         tracks={tracks}
+                        onAddTrack={addTrackToPlaylist}
                         onPlay={(song) => {
                             setTrack({
                                 ...song,
