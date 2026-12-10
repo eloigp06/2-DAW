@@ -3,8 +3,10 @@ import type { PlayListCardProps } from "./Types/PlayListCardProps";
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
 import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
 
-const PlayListCard = ({ playList, playListTracks, tracks, onPlay }: PlayListCardProps) => {
+const PlayListCard = ({ playList, playListTracks, tracks, onPlay, onAddTrack }: PlayListCardProps) => {
     const [expandedPlaylists, setExpandedPlaylists] = useState<Set<string>>(() => new Set());
+    const [selectedTracks, setSelectedTracks] = useState<Record<string, string>>({});
+    const [addingPlaylistId, setAddingPlaylistId] = useState<string | null>(null);
 
     function togglePlaylist(playlistId: string) {
         setExpandedPlaylists((current) => {
@@ -16,6 +18,19 @@ const PlayListCard = ({ playList, playListTracks, tracks, onPlay }: PlayListCard
             }
             return next;
         });
+    }
+
+    async function addTrack(playlistId: string) {
+        const trackId = selectedTracks[playlistId];
+        if (!trackId) {
+            return;
+        }
+
+        setAddingPlaylistId(playlistId);
+            await onAddTrack(trackId, playlistId);
+            setSelectedTracks((current) => ({ ...current, [playlistId]: "" }));
+            setAddingPlaylistId(null);
+        
     }
 
     return (
@@ -37,17 +52,34 @@ const PlayListCard = ({ playList, playListTracks, tracks, onPlay }: PlayListCard
                         <h3>{playList.title}</h3>
                         <button
                             type="button"
-                            aria-expanded={isExpanded}
-                            aria-controls={`playlist-songs-${playList.id}`}
                             onClick={() => togglePlaylist(playList.id)}
                         >
                             {isExpanded ? "Amaga cançons" : "Mostra cançons"}
+                        </button>
+                        <select
+                            value={selectedTracks[playList.id] ?? ""}
+                            onChange={(event) => setSelectedTracks((current) => ({
+                                ...current,
+                                [playList.id]: event.target.value,
+                            }))}
+                        >
+                            <option value="">Selecciona canción</option>
+                            {tracks.map((track) => (
+                                <option key={track.id} value={track.id}>{track.title} — {track.artist}</option>
+                            ))}
+                        </select>
+                        <button
+                            type="button"
+                            disabled={!selectedTracks[playList.id] || addingPlaylistId === playList.id}
+                            onClick={() => void addTrack(playList.id)}
+                        >
+                            Add
                         </button>
                         {isExpanded && (
                             <ul id={`playlist-songs-${playList.id}`}>
                                 {playlistSongs.length > 0
                                     ? playlistSongs.map(({ playListTracks, track }) => (
-                                        <li key={playListTracks.id}>
+                                        <li key={`${playListTracks.playlist_id}-${playListTracks.track_id}`}>
                                             <span>{track.title} — {track.artist}</span>
                                             <button type="button" onClick={() => onPlay(track)}>Play</button>
                                         </li>
