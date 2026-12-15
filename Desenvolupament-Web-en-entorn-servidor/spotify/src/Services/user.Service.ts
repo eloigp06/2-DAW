@@ -24,7 +24,7 @@ export async function getAllUsers(): Promise<UserBD[]> {
 export async function getUserById(idUser: string): Promise<successService<UserBD> | errorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `Select * from User Where User.id = @id`;
+    const queryText: string = `Select * from [User] Where id = @id`;
 
     request.input("id", sql.UniqueIdentifier, idUser);
     const result: IResult<UserBD> = await request.query(queryText);

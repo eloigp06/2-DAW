@@ -3,7 +3,6 @@ import { errorService } from "../interfaces/error/errorSrvice";
 import { successService } from "../interfaces/error/success.Service";
 import { updateService } from "../interfaces/error/update.Service";
 import { deleteService } from "../interfaces/error/delete.Service";
-import { SelectSuccessService } from "../interfaces/error/Selectsuccess.Service";
 import { Response, Request } from "express";
 import { createUser, deleteUser, getAllUsers, getUserById, updateUser } from "../Services/user.Service";
 import { UserBD } from "../interfaces/User/userBD";
@@ -13,12 +12,12 @@ export function getAllUsersController(_req: Request, res: Response): Response {
     return res.status(200).json(getAllUsers())
 }
 
-export function getUserByIdController(req: Request, res: Response): Response {
-    const findsUser: UserBD | undefined = getUserById(req.params.id as string);
-    if (!findsUser) {
-        return res.status(404).json({ message: "Artist not found" })
+export async function getUserByIdController(req: Request, res: Response): Promise<Response> {
+    const result: successService<UserBD> | errorService = await getUserById(req.params.id as string);
+    if (!result.success) {
+        return res.status(result.code).json({ message: (result as errorService).message })
     }
-    return res.status(200).json(findsUser);
+    return res.status(result.code).json(result);
 }
 
 export function getPostUserController(req: Request, res: Response): Response {
