@@ -1,16 +1,3 @@
-import type { User } from "../Model/User";
-
-export const users: User[] = [
-    {
-        name: "Eloi"
-    },
-    {
-        name: "NoEloi"
-    },
-    {
-        name: "Gerald"
-    },
-    {
-        name: "David"
-    }
-];
+export function getUser(): string {
+    return "9ABFE5E0-3D0E-496E-BA03-626AB321C805";
+}

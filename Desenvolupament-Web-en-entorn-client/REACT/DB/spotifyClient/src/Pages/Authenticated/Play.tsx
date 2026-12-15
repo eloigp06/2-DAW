@@ -8,6 +8,7 @@ import SongCard from "../../Components/Songs/SongCard";
 import type { Like } from "../../Components/Songs/Types/Like";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { ENV } from "../../Config/env";
+import { getUser } from "../../Data/user";
 import { Link } from "react-router";
 import ListSongs from "../../Components/Songs/ListSongs";
 
@@ -68,7 +69,7 @@ const Play = () => {
 
     async function incrementReproduction(trackId: string) {
         const newHistory: AddHistory = {
-            user: "9ABFE5E0-3D0E-496E-BA03-626AB321C805",
+            user: getUser(),
             track: trackId
         }
         const response: Response = await fetch(
