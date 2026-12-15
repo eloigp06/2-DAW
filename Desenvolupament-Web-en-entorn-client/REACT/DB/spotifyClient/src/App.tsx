@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import './App.css'
 import HeaderCard from './Components/Header/HeaderCard'
+import { ENV } from './Config/env'
+import { getUser } from './Data/user'
 import Play from './Pages/Authenticated/Play'
 import Menu from './PageStructure/menu/menu'
 import SongManagment from './Pages/Admin/SongManagment'
@@ -9,12 +12,30 @@ import HisyotyPage from './Pages/Authenticated/HisyotyPage'
 import PlayListsPage from './Pages/Authenticated/PlayListsPage'
 
 
+interface GetUser {
+  data: {
+    email: string
+  }
+}
+
 function App() {
+  const [user, setUser] = useState('')
+
+  useEffect(() => {
+    async function carregarUsuari() {
+      const resposta = await fetch(`${ENV.API_BASE_URL}/users/${getUser()}`)
+      const resultat = await resposta.json() as GetUser
+      setUser(resultat.data.email)
+    }
+
+    carregarUsuari()
+  }, [])
+
   return (
     <BrowserRouter>
       <HeaderCard
         headerInfo={{
-          user: 'Eloi',
+          user,
           data: new Date().toLocaleDateString('ca-ES'),
         }}
       />
