@@ -111,19 +111,10 @@ const Play = () => {
 
     function handleClickRandom() {
         const random = Math.floor(Math.random() * tracks.length);
-
-        const trackRandom = (): TrackView => {
-            return {
-                ...tracks[random],
-                "likes": {
-                    "like": true,
-                    "totalLikes": Math.floor(Math.random() * 10000)
-                },
-                "reproduccions": Math.floor(Math.random() * 10000)
-
-            }
+        const trackRandom = tracks[random];
+        if (trackRandom) {
+            playTrack(trackRandom);
         }
-        setTrack(trackRandom);
     }
 
     function gestionarLikes() {
