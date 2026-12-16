@@ -15,6 +15,7 @@ const PlayListPage = () => {
   const [tracks, setTracks] = useState<GetTrack[]>([]);
     const [playListTitle, setPlayListTitle] = useState("");
     const [playingTitle, setIsPlaying] = useState<string | null>(null);
+    const [hiddenPlayTrackId, setHiddenPlayTrackId] = useState<string | null>(null);
     const [playlistTracks, setPlaylistTracks] = useState<GetPlayListsTracks[]>([]);
     const [playlists, setPlaylist] = useState<GetPlayList[]>([]);
     const [track, setTrack] = useState<TrackView>(() =>
@@ -112,9 +113,11 @@ const PlayListPage = () => {
                         playList={playlists}
                         playListTracks={playlistTracks}
                         tracks={tracks}
+                        hiddenPlayTrackId={hiddenPlayTrackId}
                         onAddTrack={addTrackToPlaylist}
                         onDelete={deletePlaylist}
                         onPlay={(song) => {
+                            setHiddenPlayTrackId(song.id);
                             setTrack({
                                 ...song,
                                 reproduccions: 0,

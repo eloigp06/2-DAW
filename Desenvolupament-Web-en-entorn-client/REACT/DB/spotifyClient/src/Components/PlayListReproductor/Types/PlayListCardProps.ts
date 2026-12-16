@@ -7,6 +7,7 @@ export interface PlayListCardProps{
     playListTracks: GetPlayListsTracks[];
     tracks: GetTrack[];
     onPlay: (track: GetTrack) => void;
+    hiddenPlayTrackId: string | null;
     onAddTrack: (trackId: string, playlistId: string) => Promise<void>;
     onDelete: (playlistId: string) => Promise<void>;
 }
