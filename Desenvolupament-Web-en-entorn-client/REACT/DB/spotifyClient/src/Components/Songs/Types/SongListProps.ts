@@ -5,6 +5,7 @@ import type { Track } from "../../../Model/Track";
 export interface SongListProps {
     tracks: GetTrack[]
     play?: (track: GetTrack) => void;
+    hiddenPlayTrackId?: string | null;
     playlists?: GetPlayList[];
     addToPlaylist?: (trackId: string, playlistId: string) => void;
     edit?: (t: Track) => void;

@@ -19,6 +19,7 @@ const Play = () => {
     const [volume, setVolume] = useState<number>(10);
     const [escolta] = useState(false);
     const [playingTitle, setIsPlaying] = useState<string | null>(null);
+    const [hiddenPlayTrackId, setHiddenPlayTrackId] = useState<string | null>(null);
     const [track, setTrack] = useState<TrackView>(() =>
     ({
         ...tracks[Math.floor(Math.random() * tracks.length)],
@@ -100,9 +101,12 @@ const Play = () => {
                 : { like: false, totalLikes: 0 },
         }));
         setIsPlaying(selectedTrack.title);
-        void incrementReproduction(selectedTrack.id).catch((error: unknown) => {
-            console.error("No se pudo guardar el historial:", error);
-        });
+        setHiddenPlayTrackId(selectedTrack.id);
+        void incrementReproduction(selectedTrack.id);
+    }
+
+    function stopTrack() {
+        setIsPlaying(null);
     }
 
     async function addTrackToPlaylist(trackId: string, playlistId: string) {
@@ -165,6 +169,7 @@ const Play = () => {
                                     <ListSongs
                                         tracks={tracks}
                                         play={playTrack}
+                                        hiddenPlayTrackId={hiddenPlayTrackId}
                                         playlists={playlists}
                                         addToPlaylist={addTrackToPlaylist}
                                     />
@@ -203,7 +208,7 @@ const Play = () => {
                         escolta={escolta}
                         title={track.title}
                         playingTitle={playingTitle}
-                        stop={() => setIsPlaying(null)}
+                        stop={stopTrack}
 
                     />
                 </aside>

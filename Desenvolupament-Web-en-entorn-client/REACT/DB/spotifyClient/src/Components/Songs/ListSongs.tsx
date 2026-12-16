@@ -17,6 +17,7 @@ const ListSongs = (props: SongListProps) => {
                             artist_id={t.artist_id}
                             duration={t.duration}
                             play={props.play ? () => props.play?.(t) : undefined}
+                            hiddenPlayTrackId={props.hiddenPlayTrackId}
                             playlists={props.playlists}
                             addToPlaylist={props.addToPlaylist}
                             edit={props.edit}

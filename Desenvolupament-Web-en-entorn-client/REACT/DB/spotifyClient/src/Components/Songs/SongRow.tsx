@@ -5,7 +5,7 @@ import AddToPlaylist from "./AddToPlaylist";
 const SongRow = (props: SongRowProps) => {
 
     function editar() {
-        const song:Track = {
+        const song: Track = {
             id: props.id,
             title: props.title,
             artist_id: props.artist_id,
@@ -20,7 +20,11 @@ const SongRow = (props: SongRowProps) => {
             <td>{props.title}</td>
             <td>{props.artist}</td>
             <td>{props.duration}</td>
-            {props.play && <td><button type="button" onClick={props.play}>Play</button></td>}
+            {props.play && 
+                <td>
+                    {props.id != props.hiddenPlayTrackId && <button type="button" onClick={props.play}>Play</button>}
+                </td>
+            }
             {props.addToPlaylist && (
                 <AddToPlaylist
                     trackId={props.id}

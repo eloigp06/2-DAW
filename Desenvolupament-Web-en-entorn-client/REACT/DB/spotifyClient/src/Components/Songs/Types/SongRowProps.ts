@@ -8,6 +8,7 @@ export interface SongRowProps {
     artist_id: string;
     duration: number;
     play?: () => void;
+    hiddenPlayTrackId?: string | null;
     playlists?: GetPlayList[];
     addToPlaylist?: (trackId: string, playlistId: string) => void;
     edit?: (t:Track) => void;
