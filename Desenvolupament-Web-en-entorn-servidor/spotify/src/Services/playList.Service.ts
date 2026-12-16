@@ -76,11 +76,12 @@ export async function deletePlayList(idPlayList: string): Promise<deleteService 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
 
-    const queryText: string = `DELETE * FROM Playlist WHERE id = @id`;
     request.input("id", sql.UniqueIdentifier, idPlayList);
-    const result: IResult<number> = await request.query(queryText);
+    await request.query(`DELETE FROM PlaylistTracks WHERE playlist_id = @id`);
+    const result: IResult<number> = await request.query(`DELETE FROM Playlist WHERE id = @id`);
     if (result.rowsAffected[0] === 0) {
         return { success: false, code: 404, message: "PlayList not found" };
     }
+
     return { success: true, code: 200 };
 }
