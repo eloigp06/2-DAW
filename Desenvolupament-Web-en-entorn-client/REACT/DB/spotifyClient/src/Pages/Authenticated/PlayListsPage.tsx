@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
 import { ENV } from "../../Config/env";
 import PlayListCard from "../../Components/PlayListReproductor/PlayListCard";
@@ -8,9 +8,12 @@ import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/inte
 import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
+import { PostPlayList } from "../../ApiManagments/PlayLists/PostPlayList";
+import { getUser } from "../../Data/user";
 
 const PlayListPage = () => {
   const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [playListTitle, setPlayListTitle] = useState("");
     const [playingTitle, setIsPlaying] = useState<string | null>(null);
     const [playlistTracks, setPlaylistTracks] = useState<GetPlayListsTracks[]>([]);
     const [playlists, setPlaylist] = useState<GetPlayList[]>([]);
@@ -60,6 +63,18 @@ const PlayListPage = () => {
         setPlaylistTracks((current) => current.filter((playListTrack) => playListTrack.playlist_id !== playlistId));
     }
 
+    async function createPlaylist(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const created = await PostPlayList({
+            title: playListTitle,
+            user: getUser(),
+        });
+        if (created) {
+            setPlayListTitle("");
+            await carregarDadesPlayList();
+        }
+    }
+
     useEffect(
         () => {
             carregarDadesTrack();
@@ -81,6 +96,18 @@ const PlayListPage = () => {
             </form>
             <main>
                 <div className="track-tables">
+                    <form onSubmit={createPlaylist}>
+                        <label>
+                            Nom de la playlist:
+                            <input
+                                type="text"
+                                value={playListTitle}
+                                onChange={(event) => setPlayListTitle(event.target.value)}
+                                required
+                            />
+                        </label>
+                        <button type="submit">Crear playlist</button>
+                    </form>
                     <PlayListCard
                         playList={playlists}
                         playListTracks={playlistTracks}
