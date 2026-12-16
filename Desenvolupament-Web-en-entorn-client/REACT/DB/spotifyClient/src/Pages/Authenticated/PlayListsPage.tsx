@@ -7,6 +7,7 @@ import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayLi
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
 import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
+import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
 
 const PlayListPage = () => {
   const [tracks, setTracks] = useState<GetTrack[]>([]);
@@ -50,6 +51,15 @@ const PlayListPage = () => {
         setPlaylistTracks(listPlaylistTracks);
     }
 
+    async function deletePlaylist(playlistId: string) {
+        const deleted = await DeletePlayList(playlistId);
+        if (!deleted) {
+            return;
+        }
+        setPlaylist((current) => current.filter((playList) => playList.id !== playlistId));
+        setPlaylistTracks((current) => current.filter((playListTrack) => playListTrack.playlist_id !== playlistId));
+    }
+
     useEffect(
         () => {
             carregarDadesTrack();
@@ -76,6 +86,7 @@ const PlayListPage = () => {
                         playListTracks={playlistTracks}
                         tracks={tracks}
                         onAddTrack={addTrackToPlaylist}
+                        onDelete={deletePlaylist}
                         onPlay={(song) => {
                             setTrack({
                                 ...song,
