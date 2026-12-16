@@ -10,6 +10,7 @@ import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
 import { PostPlayList } from "../../ApiManagments/PlayLists/PostPlayList";
 import { getUser } from "../../Data/user";
+import type { AddHistory } from "../../ApiManagments/History/Intrefaces/HistoryCreate";
 
 const PlayListPage = () => {
   const [tracks, setTracks] = useState<GetTrack[]>([]);
@@ -53,6 +54,27 @@ const PlayListPage = () => {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playListTracks`);
         const listPlaylistTracks: GetPlayListsTracks[] = await resposta.json() as GetPlayListsTracks[];
         setPlaylistTracks(listPlaylistTracks);
+    }
+
+    async function incrementReproduction(trackId: string) {
+        const newHistory: AddHistory = {
+            user: getUser(),
+            track: trackId
+        }
+        const response: Response = await fetch(
+            `${ENV.API_BASE_URL}/tracks/user/history`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-type": "application/json"
+                },
+                body: JSON.stringify(newHistory),
+            })
+        if (!response.ok) {
+            return false;
+        }
+        const result = await response.json();
+        console.log(result);
     }
 
     async function deletePlaylist(playlistId: string) {
@@ -118,6 +140,7 @@ const PlayListPage = () => {
                         onDelete={deletePlaylist}
                         onPlay={(song) => {
                             setHiddenPlayTrackId(song.id);
+                            void incrementReproduction(song.id);
                             setTrack({
                                 ...song,
                                 reproduccions: 0,
