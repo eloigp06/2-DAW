@@ -56,10 +56,16 @@ export async function createPlayListTrack(playListTrack: PlayListTracks): Promis
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
-export function deletePlayListTrack(id: string): deleteService | errorService {
-    const index: number = playListTracks.findIndex((plt: PlayListTracksBD) => plt.id === id);
+export async function deletePlayListTrack(id: string): Promise<deleteService | errorService> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("id", sql.UniqueIdentifier, id);
 
-    if (index === -1) {
+    const result: IResult<number> = await request.query(
+        `DELETE FROM PlaylistTracks WHERE id = @id`
+    );
+
+    if (result.rowsAffected[0] === 0) {
         return { success: false, code: 404, message: "PlayList track relation not found" };
     }
 

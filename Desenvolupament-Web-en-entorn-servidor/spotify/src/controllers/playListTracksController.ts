@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { playListTracks } from "../data/playListTracks/playListTracks";
 import { PlayListTracksBD } from "../interfaces/PlayListTracks/playListTracksBD";
 import { errorService } from "../interfaces/error/errorSrvice";
 import { createPlayListTrack, deletePlayListTrack, getAllPlayListTracks, getPlayListTrackById, getTracksByPlayListId } from "../Services/PlayListTracks.Service";
@@ -36,16 +35,13 @@ export async function getPostPlayListTrackController(req: Request, res: Response
   return res.status(result.code).json(result);
 }
 
-export function getDeletePlayListTrackController(req: Request, res: Response): Response {
-  const result: deleteService | errorService = deletePlayListTrack(req.params.id as string);
+export async function getDeletePlayListTrackController(req: Request, res: Response): Promise<Response> {
+  const result: deleteService | errorService = await deletePlayListTrack(req.params.id as string);
 
   if (!result.success) {
     const errorResult = result as errorService;
     return res.status(result.code).json({ message: errorResult.message });
   }
-
-  const index: number = (result as deleteService).index;
-  playListTracks.splice(index, 1);
 
   return res.status(result.code).json(result);
 }
