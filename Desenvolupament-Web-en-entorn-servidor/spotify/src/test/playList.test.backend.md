@@ -36,3 +36,12 @@ Resultat esperat:
 - Codi HTTP: 500 Internal server error.
 - Missatge d'error descriptiu: "RequestError: Validation failed for parameter 'user_id'. Invalid GUID."
 - La playList no s'afegeix a la base de dades.
+
+Delete
+
+curl --request DELETE \
+  --url http://localhost:3000/playLists/0B43FA77-DDAC-49E0-AFAE-05A0A71CA098
+
+Resultat esperat:
+- Codi HTTP: 200 Ok.
+- Missatge Code 200 olk."
