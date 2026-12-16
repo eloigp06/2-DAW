@@ -3,7 +3,7 @@ import type { PlayListCardProps } from "./Types/PlayListCardProps";
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
 import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
 
-const PlayListCard = ({ playList, playListTracks, tracks, onPlay, onAddTrack }: PlayListCardProps) => {
+const PlayListCard = ({ playList, playListTracks, tracks, onPlay, onAddTrack, onDelete }: PlayListCardProps) => {
     const [expandedPlaylists, setExpandedPlaylists] = useState<Set<string>>(() => new Set());
     const [selectedTracks, setSelectedTracks] = useState<Record<string, string>>({});
     const [addingPlaylistId, setAddingPlaylistId] = useState<string | null>(null);
@@ -50,6 +50,12 @@ const PlayListCard = ({ playList, playListTracks, tracks, onPlay, onAddTrack }: 
 
                     < article key={playList.id} >
                         <h3>{playList.title}</h3>
+                        <button
+                            type="button"
+                            onClick={() => onDelete(playList.id)}
+                        >
+                            Elimina playlist
+                        </button>
                         <button
                             type="button"
                             onClick={() => togglePlaylist(playList.id)}
