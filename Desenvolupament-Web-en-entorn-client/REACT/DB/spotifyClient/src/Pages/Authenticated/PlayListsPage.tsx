@@ -105,6 +105,11 @@ const PlayListPage = () => {
         setPlayListForm({ mode: "edit", playList });
     }
 
+    function stopTrack() {
+        setIsPlaying(null);
+        setHiddenPlayTrackId(null);
+    }
+
     async function updatePlaylistTitle(title: string) {
         const playListId = playListForm.mode === "edit" ? playListForm.playList.id : "";
         await PutPlayList(playListId, {
@@ -186,7 +191,7 @@ const PlayListPage = () => {
                     {playingTitle !== null && (
                         <div>
                             <p>Reproduint: {track.title}</p>
-                            <button type="button" onClick={() => setIsPlaying(null)}>Stop</button>
+                            <button type="button" onClick={stopTrack}>Stop</button>
                         </div>
                     )}
                 </div>

@@ -107,6 +107,7 @@ const Play = () => {
 
     function stopTrack() {
         setIsPlaying(null);
+        setHiddenPlayTrackId(null);
     }
 
     async function addTrackToPlaylist(trackId: string, playlistId: string) {
