@@ -71,3 +71,20 @@ export async function deletePlayListTrack(id: string): Promise<deleteService | e
 
     return { success: true, code: 200 };
 }
+
+export async function deleteTrackFromPlaylist(playlistId: string, trackId: string): Promise<deleteService | errorService> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("playlist_id", sql.UniqueIdentifier, playlistId);
+    request.input("track_id", sql.UniqueIdentifier, trackId);
+
+    const result: IResult<number> = await request.query(
+        `DELETE FROM PlaylistTracks WHERE playlist_id = @playlist_id AND track_id = @track_id`
+    );
+
+    if (result.rowsAffected[0] === 0) {
+        return { success: false, code: 404, message: "Track not found in playlist" };
+    }
+
+    return { success: true, code: 200 };
+}
