@@ -11,4 +11,5 @@ export interface PlayListCardProps{
     onAddTrack: (trackId: string, playlistId: string) => Promise<void>;
     onDelete: (playlistId: string) => Promise<void>;
     onEdit: (playlist: GetPlayList) => void;
+    onDeleteTrack: (playlistId: string, trackId: string) => Promise<void>;
 }

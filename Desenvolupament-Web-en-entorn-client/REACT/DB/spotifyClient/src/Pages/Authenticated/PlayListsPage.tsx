@@ -7,6 +7,7 @@ import PlayListEdit from "../../Components/PlayListReproductor/PlayListEdit";
 import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayList";
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
 import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
+import { DeletePlayListTrack } from "../../ApiManagments/PlayListsTrack/DeletePlayListTrack";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
 import { PostPlayList } from "../../ApiManagments/PlayLists/PostPlayList";
@@ -59,6 +60,15 @@ const PlayListPage = () => {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playListTracks`);
         const listPlaylistTracks: GetPlayListsTracks[] = await resposta.json() as GetPlayListsTracks[];
         setPlaylistTracks(listPlaylistTracks);
+    }
+
+    async function deleteTrackFromPlaylist(playlistId: string, trackId: string) {
+        const deleted = await DeletePlayListTrack(playlistId, trackId);
+        if (deleted) {
+            setPlaylistTracks((current) => current.filter((playListTrack) => (
+                playListTrack.playlist_id !== playlistId || playListTrack.track_id !== trackId
+            )));
+        }
     }
 
     async function incrementReproduction(trackId: string) {
@@ -158,6 +168,7 @@ const PlayListPage = () => {
                         onAddTrack={addTrackToPlaylist}
                         onDelete={deletePlaylist}
                         onEdit={editPlaylist}
+                        onDeleteTrack={deleteTrackFromPlaylist}
                         onPlay={(song) => {
                             setHiddenPlayTrackId(song.id);
                             void incrementReproduction(song.id);
