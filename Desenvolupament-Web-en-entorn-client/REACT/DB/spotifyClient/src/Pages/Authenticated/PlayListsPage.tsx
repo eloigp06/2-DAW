@@ -3,18 +3,23 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
 import { ENV } from "../../Config/env";
 import PlayListCard from "../../Components/PlayListReproductor/PlayListCard";
+import PlayListEdit from "../../Components/PlayListReproductor/PlayListEdit";
 import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayList";
 import type { GetPlayListsTracks } from "../../ApiManagments/PlayListsTrack/interface/PlayListsTracks";
 import { PostPlayListsTracks } from "../../ApiManagments/PlayListsTrack/PostPlayListsTracks";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
 import { PostPlayList } from "../../ApiManagments/PlayLists/PostPlayList";
+import { PutPlayList } from "../../ApiManagments/PlayLists/PutPlayList";
 import { getUser } from "../../Data/user";
 import type { AddHistory } from "../../ApiManagments/History/Intrefaces/HistoryCreate";
+
+type PlayListFormState = { mode: "none" } | { mode: "edit"; playList: GetPlayList };
 
 const PlayListPage = () => {
   const [tracks, setTracks] = useState<GetTrack[]>([]);
     const [playListTitle, setPlayListTitle] = useState("");
+  const [playListForm, setPlayListForm] = useState<PlayListFormState>({ mode: "none" });
     const [playingTitle, setIsPlaying] = useState<string | null>(null);
     const [hiddenPlayTrackId, setHiddenPlayTrackId] = useState<string | null>(null);
     const [playlistTracks, setPlaylistTracks] = useState<GetPlayListsTracks[]>([]);
@@ -86,6 +91,20 @@ const PlayListPage = () => {
         setPlaylistTracks((current) => current.filter((playListTrack) => playListTrack.playlist_id !== playlistId));
     }
 
+    function editPlaylist(playList: GetPlayList) {
+        setPlayListForm({ mode: "edit", playList });
+    }
+
+    async function updatePlaylistTitle(title: string) {
+        const playListId = playListForm.mode === "edit" ? playListForm.playList.id : "";
+        await PutPlayList(playListId, {
+            title,
+            user: getUser(),
+        });
+        await carregarDadesPlayList();
+        setPlayListForm({ mode: "none" });
+    }
+
     async function createPlaylist(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         const created = await PostPlayList({
@@ -138,6 +157,7 @@ const PlayListPage = () => {
                         hiddenPlayTrackId={hiddenPlayTrackId}
                         onAddTrack={addTrackToPlaylist}
                         onDelete={deletePlaylist}
+                        onEdit={editPlaylist}
                         onPlay={(song) => {
                             setHiddenPlayTrackId(song.id);
                             void incrementReproduction(song.id);
@@ -149,6 +169,9 @@ const PlayListPage = () => {
                             setIsPlaying(song.title);
                         }}
                     />
+                    {playListForm.mode === "edit" && (
+                        <PlayListEdit playList={playListForm.playList} submit={updatePlaylistTitle} />
+                    )}
                     {playingTitle !== null && (
                         <div>
                             <p>Reproduint: {track.title}</p>
