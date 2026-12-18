@@ -45,17 +45,13 @@ export function getPutUserController(req: Request, res: Response): Response {
     return res.status(result.code).json(result);
 }
 
-export function getDeleteUserController(req: Request, res: Response): Response {
-      const result: deleteService | errorService = deleteUser(req.params.id as string);
-    
+export async function getDeleteUserController(req: Request, res: Response): Promise<Response> {
+      const result: deleteService | errorService = await deleteUser(req.params.id as string);
+
       if (!result.success) {
         const errorResult = result as errorService;
         return res.status(result.code).json({ message: errorResult.message })
       }
-    
-      const index: number = (result as deleteService).index;
-    
-      users.splice(index, 1);
-    
+
       return res.status(result.code).json(result);
 }

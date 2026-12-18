@@ -89,18 +89,36 @@ export async function updateUser(user: User, idUser: string): Promise<updateServ
 export async function deleteUser(idUser: string): Promise<deleteService | errorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-
-    const queryText: string = `DElete from User Where User.id = @id`;
     request.input("id", sql.UniqueIdentifier, idUser);
-    const result: IResult<UserBD> = await request.query(queryText);
 
-    if (result.rowsAffected[0] === 0) {
-        return {
-            success: false,
-            code: 404,
-            message: "User not found"
-        }
+    const queryText: string = `
+        SET NOCOUNT ON;
+        DECLARE @deleted bit = 0;
+
+        BEGIN TRY
+            BEGIN TRANSACTION;
+            DELETE PlaylistTracks
+            FROM PlaylistTracks
+            INNER JOIN Playlist ON PlaylistTracks.playlist_id = Playlist.id
+            WHERE Playlist.user_id = @id;
+            DELETE FROM Playlist WHERE user_id = @id;
+            DELETE FROM History WHERE user_id = @id;
+            DELETE FROM [User] WHERE id = @id;
+
+            IF @@ROWCOUNT > 0 SET @deleted = 1;
+            COMMIT TRANSACTION;
+            SELECT @deleted AS deleted;
+        END TRY
+        BEGIN CATCH
+            IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+            THROW;
+        END CATCH`;
+
+    const result: IResult<{ deleted: boolean }> = await request.query(queryText);
+    if (!result.recordset[0].deleted) {
+        return { success: false, code: 404, message: "User not found" };
     }
+
     return {
         success: true,
         code: 204
