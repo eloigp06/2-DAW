@@ -8,8 +8,9 @@ import { createUser, deleteUser, getAllUsers, getUserById, updateUser } from "..
 import { UserBD } from "../interfaces/User/userBD";
 import { users } from "../data/user/user";
 
-export function getAllUsersController(_req: Request, res: Response): Response {
-    return res.status(200).json(getAllUsers())
+export async function getAllUsersController(_req: Request, res: Response): Promise<Response> {
+    const userList: UserBD[] = await getAllUsers();
+    return res.status(200).json(userList);
 }
 
 export async function getUserByIdController(req: Request, res: Response): Promise<Response> {
