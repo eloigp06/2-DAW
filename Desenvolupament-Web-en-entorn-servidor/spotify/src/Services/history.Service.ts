@@ -9,6 +9,13 @@ import { createSuccessService } from "../interfaces/error/CreateSuccess.Service"
 import sql, { ConnectionPool, IResult } from "mssql"
 import { getConnection } from "../config/database";
 
+export interface TrackHistorySum {
+    id: string;
+    title: string;
+    artist: string;
+    reproductions: number;
+}
+
 export async function getAllHistory(): Promise<historyBD[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
@@ -17,6 +24,22 @@ export async function getAllHistory(): Promise<historyBD[]> {
     const result: IResult<historyBD> = await request.query(queryText);
     return result.recordset;
 }
+
+export async function getTrackHistorySum(): Promise<TrackHistorySum[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    const queryText: string = `
+        SELECT t.id, t.title, a.name AS artist, COUNT(h.id) AS reproductions
+        FROM Track t
+        INNER JOIN Artist a ON t.artist_id = a.id
+        LEFT JOIN History h ON h.track_id = t.id
+        GROUP BY t.id, t.title, a.name
+        ORDER BY t.title`;
+
+    const result: IResult<TrackHistorySum> = await request.query(queryText);
+    return result.recordset;
+}
+
 export function getHistoryById(idHistory: string): historyBD | undefined {
 
     return historyes.find((h: historyBD) => { return h.id === idHistory });

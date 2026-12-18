@@ -1,6 +1,7 @@
 import { errorService } from "../interfaces/error/errorSrvice";
 import { historyBD } from "../interfaces/history/historyBD";
-import { createHistory, getAllHistory, getHistoryById } from "../Services/history.Service";
+import { createHistory, getAllHistory, getHistoryById, getTrackHistorySum } from "../Services/history.Service";
+import type { TrackHistorySum } from "../Services/history.Service";
 import { Request, Response } from "express";
 import { successService } from "../interfaces/error/success.Service";
 import { historyes } from "../data/history/history";
@@ -11,6 +12,12 @@ export async function getAllHistoryController(_req: Request, res: Response): Pro
 
     return res.status(200).json(historyes);
 }
+
+export async function getTrackHistorySumController(_req: Request, res: Response): Promise<Response> {
+    const trackHistory: TrackHistorySum[] = await getTrackHistorySum();
+    return res.status(200).json(trackHistory);
+}
+
 export function getHistoryByIdController(req: Request, res: Response): Response {
     const findsHistory: historyBD | undefined = getHistoryById(req.params.id as string);
     if (!findsHistory) {
