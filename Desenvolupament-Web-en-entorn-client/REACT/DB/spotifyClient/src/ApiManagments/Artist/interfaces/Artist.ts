@@ -3,3 +3,9 @@ export interface GETArtist {
     name: string
     pseudonym: string | null
 }
+
+export interface ArtistCreate {
+    artist: string;
+    realName: string;
+    country: string;
+}
