@@ -34,6 +34,11 @@ const SongRow = (props: SongRowProps) => {
                 />
             )}
             {props.edit && <td><button onClick={editar}>Edit</button></td>}
+            {props.deleteTrack && (
+                <td>
+                    <button type="button" onClick={props.deleteTrack}>Delete</button>
+                </td>
+            )}
         </tr>
     )
 }

@@ -8,6 +8,7 @@ import type { Track } from "../../Model/Track";
 import type { TrackCreate } from "../../ApiManagments/Tracks/Interfaces/TrackCreate";
 import { PostTrack } from "../../ApiManagments/Tracks/PostTrack";
 import { PutTrack } from "../../ApiManagments/Tracks/PutTrack";
+import { DeleteTrack } from "../../ApiManagments/Tracks/DeleteTrack";
 
 type TrackResponse = Omit<GetTrack, "artist"> & { name: string };
 
@@ -52,6 +53,13 @@ const TrackManagment = () => {
         setNewSong({ mode: "none" });
     }
 
+    async function deleteTrack(trackId: string) {
+        const deleted = await DeleteTrack(trackId);
+        if (deleted) {
+            setTracks((current) => current.filter((track) => track.id !== trackId));
+        }
+    }
+
     return (
         <>
             <h1>Tracks</h1>
@@ -68,7 +76,7 @@ const TrackManagment = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} edit={edit} />
+                                    <ListSongs tracks={tracks} edit={edit} deleteTrack={deleteTrack} />
                                 </tbody>
                             </table>
                         )

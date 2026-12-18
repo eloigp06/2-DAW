@@ -12,4 +12,5 @@ export interface SongRowProps {
     playlists?: GetPlayList[];
     addToPlaylist?: (trackId: string, playlistId: string) => void;
     edit?: (t:Track) => void;
+    deleteTrack?: () => void;
 }

@@ -21,6 +21,7 @@ const ListSongs = (props: SongListProps) => {
                             playlists={props.playlists}
                             addToPlaylist={props.addToPlaylist}
                             edit={props.edit}
+                            deleteTrack={props.deleteTrack ? () => props.deleteTrack?.(t.id) : undefined}
                         />
                     }
                 )

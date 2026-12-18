@@ -9,5 +9,6 @@ export interface SongListProps {
     playlists?: GetPlayList[];
     addToPlaylist?: (trackId: string, playlistId: string) => void;
     edit?: (t: Track) => void;
+    deleteTrack?: (trackId: string) => void;
 
 }
