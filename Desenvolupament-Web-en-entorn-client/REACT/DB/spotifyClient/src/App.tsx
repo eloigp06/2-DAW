@@ -7,6 +7,8 @@ import { getUser } from './Data/user'
 import Play from './Pages/Authenticated/Play'
 import Menu from './PageStructure/menu/menu'
 import SongManagment from './Pages/Admin/SongManagment'
+import TrackManagment from './Pages/Admin/TrackManagment'
+import Admin from './Pages/Admin/Admin'
 import Public from './Pages/Public/Public'
 import HisyotyPage from './Pages/Authenticated/HisyotyPage'
 import PlayListsPage from './Pages/Authenticated/PlayListsPage'
@@ -45,7 +47,9 @@ function App() {
         <Route path="/Play" element={<Play />}></Route>
         <Route path="/PlayListsPage" element={<PlayListsPage />}></Route>
         <Route path="/HisyotyPage" element={<HisyotyPage />}></Route>
+        <Route path="/Admin" element={<Admin />} ></Route>
         <Route path="/SongManagment" element={<SongManagment/>} ></Route>
+        <Route path="/TrackManagment" element={<TrackManagment />} ></Route>
       </Routes>
     </BrowserRouter>
   )

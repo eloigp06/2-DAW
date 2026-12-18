@@ -5,7 +5,7 @@ const Menu = () => {
         <nav>
             <Link to="/Public"> Login </Link>
             <Link to="/Play"> Autenticated </Link>
-            <Link to="/SongManagment"> Admin</Link>
+            <Link to="/Admin"> Admin</Link>
         </nav>
 
     )
