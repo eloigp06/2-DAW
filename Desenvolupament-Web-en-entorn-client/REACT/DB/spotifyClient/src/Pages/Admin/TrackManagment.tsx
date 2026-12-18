@@ -4,8 +4,10 @@ import type { GetTrack } from "../../ApiManagments/Tracks/Interfaces/Track";
 import { ENV } from "../../Config/env";
 import AddSongFrom from "../../Components/Songs/AddSongFrom";
 import type { FormState } from "./Types/FormState";
+import type { Track } from "../../Model/Track";
 import type { TrackCreate } from "../../ApiManagments/Tracks/Interfaces/TrackCreate";
 import { PostTrack } from "../../ApiManagments/Tracks/PostTrack";
+import { PutTrack } from "../../ApiManagments/Tracks/PutTrack";
 
 type TrackResponse = Omit<GetTrack, "artist"> & { name: string };
 
@@ -30,8 +32,22 @@ const TrackManagment = () => {
         setNewSong({ mode: "new" });
     }
 
+    function edit(track: Track) {
+        setNewSong({
+            mode: "edit",
+            song: track,
+        });
+    }
+
     async function save(track: TrackCreate) {
         await PostTrack(track);
+        await carregarDadesTrack();
+        setNewSong({ mode: "none" });
+    }
+
+    async function update(track: TrackCreate) {
+        const id = newSong.mode === "edit" ? newSong.song.id : "";
+        await PutTrack(track, id);
         await carregarDadesTrack();
         setNewSong({ mode: "none" });
     }
@@ -52,7 +68,7 @@ const TrackManagment = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} />
+                                    <ListSongs tracks={tracks} edit={edit} />
                                 </tbody>
                             </table>
                         )
@@ -61,7 +77,9 @@ const TrackManagment = () => {
             </main>
             {newSong.mode === "new"
                 ? <AddSongFrom submit={(track) => save(track)} />
-                : <button onClick={addSong}>Nova canço</button>}
+                : newSong.mode === "edit"
+                    ? <AddSongFrom submit={(track) => update(track)} song={newSong.song} />
+                    : <button onClick={addSong}>Nova canço</button>}
         </>
     );
 };
