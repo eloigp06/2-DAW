@@ -163,7 +163,7 @@ const PlayListPage = () => {
                                 required
                             />
                         </label>
-                        <button type="submit">Crear playlist</button>
+                        <button type="submit">Crea una llista de reproduccio</button>
                     </form>
                     <PlayListCard
                         playList={playlists}

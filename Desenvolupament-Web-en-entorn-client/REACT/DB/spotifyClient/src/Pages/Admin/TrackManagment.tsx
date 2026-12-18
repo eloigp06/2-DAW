@@ -70,9 +70,9 @@ const TrackManagment = () => {
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Título</th>
+                                        <th>Titol</th>
                                         <th>Artista</th>
-                                        <th>Duración</th>
+                                        <th>Durada</th>
                                     </tr>
                                 </thead>
                                 <tbody>

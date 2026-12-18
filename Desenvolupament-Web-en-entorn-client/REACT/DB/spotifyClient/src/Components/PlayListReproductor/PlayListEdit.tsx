@@ -16,7 +16,7 @@ const PlayListEdit = (props: PlayListEditFromProps) => {
 
     return (
         <>
-            <h1>Editar playlist</h1>
+            <h1>Edita la llista de reproduccio</h1>
             <form onSubmit={handleSubmit}>
                 <p>
                     <label>

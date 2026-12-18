@@ -44,7 +44,7 @@ const AddArtistFrom = ({ countries, submit, artist: currentArtist }: AddArtistFr
                     <label>
                         País:
                         <select name="country" required defaultValue={currentArtist?.country_id ?? ""}>
-                            <option value="" disabled>Selecciona país</option>
+                            <option value="" disabled>Selecciona pais</option>
                             {countries.map((country) => (
                                 <option key={country.id} value={country.id}>{country.name}</option>
                             ))}

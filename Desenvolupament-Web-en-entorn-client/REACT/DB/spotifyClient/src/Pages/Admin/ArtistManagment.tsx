@@ -66,7 +66,7 @@ const ArtistManagment = () => {
                 ? <AddArtistFrom countries={countries} submit={save} />
                 : artistForm.mode === "edit"
                     ? <AddArtistFrom countries={countries} submit={update} artist={artistForm.artist} />
-                    : <button onClick={addArtist}>Nuevo artista</button>}
+                    : <button onClick={addArtist}>Nou artista</button>}
             <table>
                 <thead>
                     <tr>

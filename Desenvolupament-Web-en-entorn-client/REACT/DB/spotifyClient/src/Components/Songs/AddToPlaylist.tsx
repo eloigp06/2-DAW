@@ -17,7 +17,7 @@ const AddToPlaylist = (props: AddToPlaylistProps) => {
                 value={selectedPlaylistId}
                 onChange={(event) => setSelectedPlaylistId(event.target.value)}
             >
-                <option value="">Selecciona playlist</option>
+                <option value="">Selecciona una llista de reproduccio</option>
                 {props.playlists.map((playlist) => (
                     <option key={playlist.id} value={playlist.id}>{playlist.title}</option>
                 ))}

@@ -39,7 +39,7 @@ const HisyotyPage = () => {
                         {history.map((entry) => (
                             <tr key={entry.id}>
                                 <td>{tracks.find((track) => track.id === entry.track_id)?.title}</td>
-                                <td>{new Date(entry.date).toLocaleString("es-ES")}</td>
+                                <td>{new Date(entry.date).toLocaleString("ca-ES")}</td>
                             </tr>
                         ))}
                     </tbody>
