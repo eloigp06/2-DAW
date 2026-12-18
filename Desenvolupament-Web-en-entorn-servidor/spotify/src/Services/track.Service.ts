@@ -93,21 +93,35 @@ export async function updateTrack(track: Track, idTrack: string): Promise<succes
 }
 
 export async function deleteTrack(idTrack: string): Promise<deleteService | errorService> {
-    
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-
-    const queryText: string = `DElete from Track Where id=@id`;
     request.input("id", sql.UniqueIdentifier, idTrack);
-    const result: IResult<TrackBD> = await request.query(queryText);
 
-    if (result.rowsAffected[0] === 0) {
-        return {
-            success: false,
-            code: 404,
-            message: "Track not found"
-        }
+    const queryText: string = `
+        SET NOCOUNT ON;
+        DECLARE @deleted bit = 0;
+
+        BEGIN TRY
+            BEGIN TRANSACTION;
+            DELETE FROM PlaylistTracks WHERE track_id = @id;
+            DELETE FROM AlbumTracks WHERE track_id = @id;
+            DELETE FROM History WHERE track_id = @id;
+            DELETE FROM Track WHERE id = @id;
+
+            IF @@ROWCOUNT > 0 SET @deleted = 1;
+            COMMIT TRANSACTION;
+            SELECT @deleted AS deleted;
+        END TRY
+        BEGIN CATCH
+            IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+            THROW;
+        END CATCH`;
+
+    const result: IResult<{ deleted: boolean }> = await request.query(queryText);
+    if (!result.recordset[0].deleted) {
+        return { success: false, code: 404, message: "Track not found" };
     }
+
     return {
         success: true,
         code: 204
