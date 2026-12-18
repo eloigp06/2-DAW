@@ -11,6 +11,12 @@ const Admin = () => {
                 <button type="button">
                     <Link to="/PlayListManagment">PlayList</Link>
                 </button>
+                <button type="button">
+                    <Link to="/ArtistManagment">Artist</Link>
+                </button>
+                <button type="button">
+                    <Link to="/UserManagment">Users</Link>
+                </button>
             </header>
         </main>
     );
