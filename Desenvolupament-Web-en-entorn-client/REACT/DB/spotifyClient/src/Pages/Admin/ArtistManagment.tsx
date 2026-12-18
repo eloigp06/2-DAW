@@ -21,12 +21,14 @@ const ArtistManagment = () => {
             <table>
                 <thead>
                     <tr>
+                        <th>Alias</th>
                         <th>Nom</th>
                     </tr>
                 </thead>
                 <tbody>
                     {artists.map((artist) => (
                         <tr key={artist.id}>
+                            <td>{artist.pseudonym}</td>
                             <td>{artist.name}</td>
                         </tr>
                     ))}
