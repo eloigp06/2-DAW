@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { GETArtist, ArtistCreate } from "../../ApiManagments/Artist/interfaces/Artist";
 import { PostArtist } from "../../ApiManagments/Artist/PostArtist";
+import { PutArtist } from "../../ApiManagments/Artist/PutArtist";
 import { ENV } from "../../Config/env";
 import AddArtistFrom from "../../Components/Artist/AddArtistFrom";
 
@@ -9,7 +10,7 @@ interface GetCountry {
     name: string;
 }
 
-type ArtistFormState = { mode: "none" } | { mode: "new" };
+type ArtistFormState = { mode: "none" } | { mode: "new" } | { mode: "edit"; artist: GETArtist };
 
 const ArtistManagment = () => {
     const [artists, setArtists] = useState<GETArtist[]>([]);
@@ -37,9 +38,22 @@ const ArtistManagment = () => {
         setArtistForm({ mode: "new" });
     }
 
+    function editArtist(artist: GETArtist) {
+        setArtistForm({ mode: "edit", artist });
+    }
+
     async function save(artist: ArtistCreate) {
         const created = await PostArtist(artist);
         if (created) {
+            await carregarDadesArtist();
+            setArtistForm({ mode: "none" });
+        }
+    }
+
+    async function update(artist: ArtistCreate) {
+        const id = artistForm.mode === "edit" ? artistForm.artist.id : "";
+        const updated = await PutArtist(artist, id);
+        if (updated) {
             await carregarDadesArtist();
             setArtistForm({ mode: "none" });
         }
@@ -50,12 +64,15 @@ const ArtistManagment = () => {
             <h1>Artist</h1>
             {artistForm.mode === "new"
                 ? <AddArtistFrom countries={countries} submit={save} />
-                : <button onClick={addArtist}>Nuevo artista</button>}
+                : artistForm.mode === "edit"
+                    ? <AddArtistFrom countries={countries} submit={update} artist={artistForm.artist} />
+                    : <button onClick={addArtist}>Nuevo artista</button>}
             <table>
                 <thead>
                     <tr>
                         <th>Alias</th>
                         <th>Nom</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -63,6 +80,7 @@ const ArtistManagment = () => {
                         <tr key={artist.id}>
                             <td>{artist.pseudonym}</td>
                             <td>{artist.name}</td>
+                            <td><button type="button" onClick={() => editArtist(artist)}>Edit</button></td>
                         </tr>
                     ))}
                 </tbody>

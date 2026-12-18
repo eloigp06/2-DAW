@@ -1,5 +1,5 @@
 import { type SubmitEvent } from "react";
-import type { ArtistCreate } from "../../ApiManagments/Artist/interfaces/Artist";
+import type { ArtistCreate, GETArtist } from "../../ApiManagments/Artist/interfaces/Artist";
 
 interface GetCountry {
     id: string;
@@ -9,9 +9,10 @@ interface GetCountry {
 interface AddArtistFromProps {
     countries: GetCountry[];
     submit: (artist: ArtistCreate) => void;
+    artist?: GETArtist;
 }
 
-const AddArtistFrom = ({ countries, submit }: AddArtistFromProps) => {
+const AddArtistFrom = ({ countries, submit, artist: currentArtist }: AddArtistFromProps) => {
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         const dades = new FormData(event.currentTarget);
@@ -30,19 +31,19 @@ const AddArtistFrom = ({ countries, submit }: AddArtistFromProps) => {
                 <p>
                     <label>
                         Nom:
-                        <input type="text" name="realName" required />
+                        <input type="text" name="realName" defaultValue={currentArtist?.name} required />
                     </label>
                 </p>
                 <p>
                     <label>
                         Alias:
-                        <input type="text" name="artist" required />
+                        <input type="text" name="artist" defaultValue={currentArtist?.pseudonym ?? ""} required />
                     </label>
                 </p>
                 <p>
                     <label>
                         País:
-                        <select name="country" required defaultValue="">
+                        <select name="country" required defaultValue={currentArtist?.country_id ?? ""}>
                             <option value="" disabled>Selecciona país</option>
                             {countries.map((country) => (
                                 <option key={country.id} value={country.id}>{country.name}</option>
