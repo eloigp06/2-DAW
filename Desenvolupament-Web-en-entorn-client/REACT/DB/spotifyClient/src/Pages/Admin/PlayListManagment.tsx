@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { GetPlayList } from "../../ApiManagments/PlayLists/interface/PlayList";
+import { DeletePlayList } from "../../ApiManagments/PlayLists/DeletePlayList";
 import { ENV } from "../../Config/env";
 
 interface GetUser {
@@ -32,6 +33,13 @@ const PlayListManagment = () => {
         carregarDadesPlayList();
     }, []);
 
+    async function deletePlayList(playListId: string) {
+        const deletes = await DeletePlayList(playListId);
+        if(deletes){
+            setPlayLists((current) => current.filter((playList) => playList.id != playListId));
+        }
+    }
+    
     return (
         <>
             <h1>PlayLists</h1>
@@ -47,6 +55,7 @@ const PlayListManagment = () => {
                         <tr key={playList.id}>
                             <td>{playList.title}</td>
                             <td>{users.find((user) => user.id === playList.user_id)?.email}</td>
+                            <td><button type="button" onClick={() => deletePlayList(playList.id)}>Delete</button></td>
                         </tr>
                     ))}
                 </tbody>
