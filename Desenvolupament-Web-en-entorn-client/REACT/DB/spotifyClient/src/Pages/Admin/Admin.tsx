@@ -8,6 +8,9 @@ const Admin = () => {
                 <button type="button">
                     <Link to="/TrackManagment">Tracks</Link>
                 </button>
+                <button type="button">
+                    <Link to="/PlayListManagment">PlayList</Link>
+                </button>
             </header>
         </main>
     );

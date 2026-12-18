@@ -9,6 +9,7 @@ import Menu from './PageStructure/menu/menu'
 import SongManagment from './Pages/Admin/SongManagment'
 import TrackManagment from './Pages/Admin/TrackManagment'
 import Admin from './Pages/Admin/Admin'
+import PlayListManagment from './Pages/Admin/PlayListManagment'
 import Public from './Pages/Public/Public'
 import HisyotyPage from './Pages/Authenticated/HisyotyPage'
 import PlayListsPage from './Pages/Authenticated/PlayListsPage'
@@ -48,6 +49,7 @@ function App() {
         <Route path="/PlayListsPage" element={<PlayListsPage />}></Route>
         <Route path="/HisyotyPage" element={<HisyotyPage />}></Route>
         <Route path="/Admin" element={<Admin />} ></Route>
+        <Route path="/PlayListManagment" element={<PlayListManagment />} ></Route>
         <Route path="/SongManagment" element={<SongManagment/>} ></Route>
         <Route path="/TrackManagment" element={<TrackManagment />} ></Route>
       </Routes>
