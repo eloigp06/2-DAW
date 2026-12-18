@@ -17,6 +17,9 @@ const Admin = () => {
                 <button type="button">
                     <Link to="/UserManagment">Users</Link>
                 </button>
+                <button type="button">
+                    <Link to="/HistoryManagment">History</Link>
+                </button>
             </header>
         </main>
     );

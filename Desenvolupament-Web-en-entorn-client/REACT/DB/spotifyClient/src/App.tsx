@@ -12,6 +12,7 @@ import Admin from './Pages/Admin/Admin'
 import PlayListManagment from './Pages/Admin/PlayListManagment'
 import ArtistManagment from './Pages/Admin/ArtistManagment'
 import UserManagment from './Pages/Admin/UserManagment'
+import HistoryManagment from './Pages/Admin/HistoryManagment'
 import Public from './Pages/Public/Public'
 import HisyotyPage from './Pages/Authenticated/HisyotyPage'
 import PlayListsPage from './Pages/Authenticated/PlayListsPage'
@@ -54,6 +55,7 @@ function App() {
         <Route path="/PlayListManagment" element={<PlayListManagment />} ></Route>
         <Route path="/ArtistManagment" element={<ArtistManagment />} ></Route>
         <Route path="/UserManagment" element={<UserManagment />} ></Route>
+        <Route path="/HistoryManagment" element={<HistoryManagment />} ></Route>
         <Route path="/SongManagment" element={<SongManagment/>} ></Route>
         <Route path="/TrackManagment" element={<TrackManagment />} ></Route>
       </Routes>
