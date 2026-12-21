@@ -34,3 +34,12 @@ Editar track:
 Resultat esperat:
 - S'actualitza el mateix track i la llista mostre les dades noves.
 - Si les dades no son valides, es conserva el formulari i s'avisa de l'error.
+
+Eliminar track:
+
+- Clicka Delete.
+
+Resultat esperat:
+- El track desapareix del cataleg general.
+- Deixa d'apareixer a playlists i historial.
+- Si l'eliminacio falla, el track continua mostrant-se.
