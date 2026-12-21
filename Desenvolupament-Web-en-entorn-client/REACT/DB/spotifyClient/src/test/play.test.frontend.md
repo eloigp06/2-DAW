@@ -22,3 +22,12 @@ Volum:
 
 Resultat esperat:
 - El volum no baixa de 0 ni supera 100.
+
+Random:
+
+- Click Random.
+
+Resultat esperat:
+- S'inicia una canco del aleatoria.
+- La canco es mostra com l'actualment escoltada.
+- S'afegeix una entrada nova a l'historial.
