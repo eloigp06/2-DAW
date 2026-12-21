@@ -16,3 +16,12 @@ Afegir track:
 Resultat esperat:
 - El track es guarda i apareix al cataleg.
 - L'artista es guarda associat amb el seu identificador.
+
+Validar track:
+
+- Intenta guardar un titol buit, un artista no seleccionat i una durada zero o negativa.
+
+Resultat esperat:
+- Les dades invalides no deixen crear un track.
+- No es crea cap track amb dades soles.
+- Temps en negatiu pasa a positiu
