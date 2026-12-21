@@ -23,3 +23,12 @@ Validar artista:
 
 Resultat esperat:
 - El formulari no deixa enviar dades obligatories buides.
+
+Editar artista:
+
+- Clcka Edit en un artista existent.
+- Canvia nom real, alies o pais, i guarda.
+
+Resultat esperat:
+- Es mostren les dades actualitzades a la llista.
+- No es crea un artista duplicat.
