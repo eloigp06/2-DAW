@@ -18,4 +18,13 @@ Resultat esperat:
 - Codi HTTP: 200 OK per a un usuari existent.
 - Codi HTTP: 404 Not Found per a un usuari inexistent.
 
+DeleteUser:
+
+curl --request DELETE \
+  --url http://localhost:3000/users/{userId}
+
+Resultat esperat:
+- Codi HTTP: 204 No Content.
+- S'eliminen l'usuari, les seves playlists, les relacions i l'historial.
+- Els tracks i les dades d'altres usuaris es mantenen.
 
