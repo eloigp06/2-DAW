@@ -19,9 +19,9 @@ export async function getPlayListTrackByIdController(req: Request, res: Response
   return res.status(200).json(relation);
 }
 
-export function getTracksByPlayListController(req: Request, res: Response): Response {
-  const relations: PlayListTracksBD[] = getTracksByPlayListId(req.params.playListId as string);
-  return res.status(200).json(relations);
+export async function getTracksByPlayListController(req: Request, res: Response): Promise<Response> {
+  const relation: PlayListTracksBD[] = await getTracksByPlayListId(req.params.playListId as string);
+  return res.status(200).json(relation);
 }
 
 export async function getPostPlayListTrackController(req: Request, res: Response): Promise<Response> {

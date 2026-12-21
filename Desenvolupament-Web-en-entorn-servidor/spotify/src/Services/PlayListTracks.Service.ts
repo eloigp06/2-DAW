@@ -8,7 +8,6 @@ import { ConnectionPool, IResult } from "mssql";
 import sql from "mssql";
 import { getConnection } from "../config/database";
 import { createSuccessService } from "../interfaces/error/CreateSuccess.Service";
-import { playListTracks } from "../data/playListTracks/playListTracks";
 import { getPlayListById } from "./playList.Service";
 import { getTrackById } from "./track.Service";
 
@@ -33,8 +32,14 @@ export async function getPlayListTrackById(id: string): Promise<successService<P
     return { success: true, code: 200, data: result.recordset[0] };
 }
 
-export function getTracksByPlayListId(playListId: string): PlayListTracksBD[] {
-    return playListTracks.filter((plt: PlayListTracksBD) => plt.playList === playListId);
+export async function getTracksByPlayListId(playListId: string): Promise<PlayListTracksBD[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    const queryText: string = `SELECT * FROM PlaylistTracks WHERE playlist_id = @playListId`;
+
+    request.input("playListId", sql.UniqueIdentifier, playListId);
+    const result: IResult<PlayListTracksBD> = await request.query(queryText);
+    return result.recordset;
 }
 
 export async function createPlayListTrack(playListTrack: PlayListTracks): Promise<createSuccessService | errorService> {
