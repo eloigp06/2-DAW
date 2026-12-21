@@ -17,3 +17,9 @@ Resultat esperat:
 - L'artista es guarda i apareix a la llista.
 - El pais seleccionat queda associat a l'artista.
 
+Validar artista:
+
+- Envia el formulari sense nom , alies o pais.
+
+Resultat esperat:
+- El formulari no deixa enviar dades obligatories buides.
