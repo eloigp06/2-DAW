@@ -1,33 +1,18 @@
-Llistat d'usuaris
+Users
 
-Descripció:
+Llista usuaris:
 
-Consultar els usuaris registrats des de la gestió d'usuaris de l'administrador.
-
-Resultat esperat:
-
-- Apareixen tots els usuaris registrats.
-- Cada usuari mostra el seu email.
-
-DeleteUser
-
-Descripció:
-
-Eliminar un usuari des de la gestió d'usuaris.
+1. Obre la gestió d'usuaris.
 
 Resultat esperat:
+- Es mostren tots els usuaris registrats amb el seu correu electrònic.
 
-- L'usuari desapareix del llistat.
-- S'eliminen les playlists i les entrades d'historial associades a l'usuari.
-- Els tracks del catàleg no s'eliminen.
+Eliminar usuari:
 
-DeleteUser invalid
-
-Descripció:
-
-Intentar eliminar un usuari que no existeix o que ja s'ha eliminat.
+1. Apreta Delete en un usuari.
 
 Resultat esperat:
-
-- La petició informa que l'usuari no existeix.
-- El llistat d'usuaris no elimina cap altre usuari.
+- L'usuari desapareix de la llista.
+- Les playlists, relacions de playlists i entrades d'historial d'aquell usuari s'eliminen.
+- Les dades d'altres usuaris no canvien.
+- Si l'eliminació falla, l'usuari continua visible.
