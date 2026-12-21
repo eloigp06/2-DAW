@@ -25,3 +25,12 @@ Resultat esperat:
 - Les dades invalides no deixen crear un track.
 - No es crea cap track amb dades soles.
 - Temps en negatiu pasa a positiu
+
+Editar track:
+
+- Clicka Edit en una canco.
+- Modifica el titol, durada i artista despres guarda.
+
+Resultat esperat:
+- S'actualitza el mateix track i la llista mostre les dades noves.
+- Si les dades no son valides, es conserva el formulari i s'avisa de l'error.
