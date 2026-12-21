@@ -28,3 +28,11 @@ Resultat esperat:
 - S'eliminen l'usuari, les seves playlists, les relacions i l'historial.
 - Els tracks i les dades d'altres usuaris es mantenen.
 
+DeleteUser invalid:
+
+curl --request DELETE \
+  --url http://localhost:3000/users/{unknownUserId}
+
+Resultat esperat:
+- Codi HTTP: 404 Not Found.
+- No s'eliminen altres dades.
